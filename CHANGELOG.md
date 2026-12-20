@@ -2,6 +2,28 @@
 
 All notable changes to RoomReady. Newest first. Dates are IST.
 
+## 0.3.3 · 20 Dec 2026 · shorter comments (no behaviour change)
+
+- Removed banner and obvious comments; docstrings cut to one line. Kept short notes on non-obvious logic (lock, dataset quirk, idempotency, CR fixes) and usage lines in the scripts.
+- Same 45 tests pass; diagrams regenerate byte-identical.
+
+## 0.3.2 · 20 Dec 2026 · code review fixes (schema unchanged)
+
+From the [code review](docs/code-review.md). Regression tests in `tests/test_review_fixes.py`; 45 tests in total.
+
+**Fixed**
+- CR1: the bus planner in *Today (manual)* mode used RoomReady's rooms (showed 15 ready instead of 7 on day 7 at 10:00).
+  New `simulation.planner_candidates`.
+- CR2: event-log reads now take the lock, so several browser tabs can share the log safely.
+- CR3: early check-in labels use `config.EARLY_CHECKIN_FEE` instead of a typed "₹500".
+- CR5: an old-format log is renamed and kept, not dropped.
+- CR6: housekeeping-board tooltips are HTML-escaped.
+- CR7: "120 minutes" or "120 people" is no longer read as room 120.
+- CR8: `venv_check.py` compares real paths, so junctions and `subst` drives don't force a rebuild.
+
+**Documented**
+- CR4: in the simulation, group allocation only sees rooms ready at arrival ([modules.md](docs/modules.md#prototype-shortcuts)).
+
 ## 0.3.1 · 19 Dec 2026 · runs from any folder name (schema unchanged)
 
 Found when the project folder (`...Digital Transformation & Emerging Technology...`) would not start from

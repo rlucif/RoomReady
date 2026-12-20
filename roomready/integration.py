@@ -1,14 +1,4 @@
-"""Integration layer: PMS adapters and the shared event log (the 'Sync' in RoomReady).
-
-The hotel's booking system (PMS) stays the system of record. Each adapter turns
-that PMS's own messages into one canonical event format, and every event goes
-into a single append-only log. All RoomReady features read from that log, so a
-hotel on OPERA, eZee or IDS Next uses the same app: only the adapter changes.
-
-The native payload formats below are simplified illustrations written for this
-prototype. They are not the vendors' real API schemas; a live integration would
-use the vendor's published API (for OPERA Cloud, Oracle's OHIP platform).
-"""
+"""Integration layer: PMS adapters and the shared event log (the 'Sync' in RoomReady)."""
 
 from __future__ import annotations
 
@@ -25,8 +15,7 @@ from .config import fmt_time
 PMS_EVENT_TYPES = {"CHECKED_OUT", "CHECKED_IN"}
 SCHEMA_VERSION = 2
 
-# Every event type the prototype writes. docs/data-dictionary.md documents each one,
-# and tests/test_docs.py fails if a type is added here without documenting it.
+# Each type must be in docs/data-dictionary.md (tests/test_docs.py).
 EVENT_TYPES = {
     "ROOM_SNAPSHOT", "CHECKED_OUT", "HK_ASSIGNED", "CLEAN_DONE", "FAULT_REPORTED", "FAULT_FIXED",
     "ROOM_READY", "CHECKED_IN", "EARLY_CHECKIN_OFFER", "REQUEST_CREATED", "REQUEST_CLOSED",
@@ -41,7 +30,7 @@ class Event:
     room: int | None = None
     source: str = "roomready"
     payload: dict = field(default_factory=dict)
-    event_id: str | None = None      # stable id; re-delivering the same event is ignored
+    event_id: str | None = None  # duplicates are ignored
 
     def key(self) -> str:
         if self.event_id:
@@ -50,8 +39,6 @@ class Event:
                          sort_keys=True, ensure_ascii=False)
         return hashlib.sha1(raw.encode()).hexdigest()[:16]
 
-
-# ---- Adapters --------------------------------------------------------------------
 
 class PMSAdapter:
     name = "base"
@@ -118,18 +105,8 @@ class IDSStyleAdapter(PMSAdapter):
 ADAPTERS = {a.name: a for a in (OperaStyleAdapter(), EzeeStyleAdapter(), IDSStyleAdapter())}
 
 
-# ---- Event log -------------------------------------------------------------------------
-
 class EventLog:
-    """Append-only event store on SQLite, split into streams.
-
-    A stream is one hotel's business day (in the prototype: one simulated day
-    and PMS choice, e.g. "day7/OPERA"), so two browser tabs on different days
-    never overwrite each other. Events are idempotent: each has a key, and a
-    re-delivered event with the same key is ignored (a PMS webhook that retries
-    must not create a second checkout). Writes are serialised with a lock, and
-    the file uses SQLite's WAL mode so reads don't block writes.
-    """
+    """Append-only event store on SQLite, split into streams."""
 
     def __init__(self, path: str | Path = ":memory:", stream: str = "default"):
         self.stream = stream
@@ -138,8 +115,8 @@ class EventLog:
         if str(path) != ":memory:":
             self.conn.execute("PRAGMA journal_mode=WAL")
         cols = {r[1] for r in self.conn.execute("PRAGMA table_info(events)")}
-        if cols and "stream" not in cols:            # file from an older prototype version
-            self.conn.execute("DROP TABLE events")
+        if cols and "stream" not in cols:  # old schema: keep it, start fresh
+            self.conn.execute(f"ALTER TABLE events RENAME TO events_old_{int(time.time())}")
         self.conn.execute(
             "CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, stream TEXT NOT NULL,"
             " event_key TEXT NOT NULL, minute INTEGER NOT NULL, type TEXT NOT NULL, room INTEGER,"
@@ -187,15 +164,18 @@ class EventLog:
             sql += " AND minute <= ?"
             args.append(until)
         sql += " ORDER BY minute, id"
+        with self._lock:  # shared connection
+            rows = self.conn.execute(sql, args).fetchall()
         out = []
-        for m, t, r, s, p, k in self.conn.execute(sql, args):
+        for m, t, r, s, p, k in rows:
             if types and t not in types:
                 continue
             out.append(Event(m, t, r, s, json.loads(p), k))
         return out
 
     def count(self) -> int:
-        return self.conn.execute("SELECT COUNT(*) FROM events WHERE stream = ?", (self.stream,)).fetchone()[0]
+        with self._lock:
+            return self.conn.execute("SELECT COUNT(*) FROM events WHERE stream = ?", (self.stream,)).fetchone()[0]
 
 
 def ingest_pms_event(ev: Event, adapter: PMSAdapter) -> tuple[dict, Event]:
@@ -207,14 +187,10 @@ def ingest_pms_event(ev: Event, adapter: PMSAdapter) -> tuple[dict, Event]:
 
 
 def safe_ingest(native: dict, adapter: PMSAdapter, minute: int) -> Event:
-    """Parse a native PMS message without ever crashing the pipeline.
-
-    A message the adapter can't read becomes an INGEST_ERROR event that keeps the
-    raw payload (a 'dead-letter' entry), so staff can fix and replay it later.
-    """
+    """Parse a native PMS message without ever crashing the pipeline."""
     try:
         return adapter.from_native(native)
-    except Exception as exc:  # noqa: BLE001 - any parse failure must be captured, not raised
+    except Exception as exc:  # noqa: BLE001
         return Event(minute, "INGEST_ERROR", None, f"adapter:{adapter.name}",
                      {"error": f"{type(exc).__name__}: {exc}", "raw": json.dumps(native, ensure_ascii=False)[:500]})
 

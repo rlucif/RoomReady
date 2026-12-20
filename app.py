@@ -1,7 +1,4 @@
-"""RoomReady: room-ready prediction and guest-request routing for pilgrim-town hotels.
-
-Run with:  streamlit run app.py
-"""
+"""RoomReady: room-ready prediction and guest-request routing for pilgrim-town hotels."""
 
 from __future__ import annotations
 
@@ -38,8 +35,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-
-# ---- Cached data and models ---------------------------------------------------------
 
 @st.cache_resource(show_spinner="Training the room-ready model on 60 days of housekeeping logs...")
 def get_ready_model():
@@ -78,8 +73,6 @@ def get_log():
     LOG_PATH.parent.mkdir(exist_ok=True)
     return integration.EventLog(LOG_PATH)
 
-
-# ---- Sidebar: scenario and clock -------------------------------------------------------
 
 TIMES = list(range(C.DAY_START, C.DAY_END + 1, 15))
 if "clock" not in st.session_state:
@@ -125,21 +118,20 @@ scn, res_before, res_after = get_day(int(seed), adapter_name)
 after = view.startswith("With")
 res = res_after if after else res_before
 
-# One event stream per simulated day and PMS, so browser tabs never overwrite each other.
+# One stream per day and PMS, so tabs don't overwrite each other.
 stream = f"v{integration.SCHEMA_VERSION}/day{int(seed)}/{adapter_name.split()[0]}"
 log = get_log().for_stream(stream)
 if st.session_state.get("log_key") != stream:
-    log.extend(res_after.events)          # idempotent: events already stored are skipped
+    log.extend(res_after.events)  # idempotent
     st.session_state.log_key = stream
     st.session_state.tickets = []
 
-# ---- Header KPIs at the current time -------------------------------------------------------
 
 if after:
-    # RoomReady mode: the board is rebuilt from the event log alone (includes live chat events)
+    # RoomReady: board rebuilt from the event log
     statuses = projections.board(log.events(until=t), t)
 else:
-    # Manual mode has no event log: show the real state of each room from the simulator
+    # Manual: no log, use simulator state
     statuses = {n: room_status(r, t) for n, r in res.rooms.items()}
 sellable = [n for n, s in statuses.items() if s == "Ready"]
 hidden = [n for n, s in statuses.items() if s == "Clean, not released"]
@@ -172,7 +164,6 @@ tabs = st.tabs(["🧹 Housekeeping board", "🛎️ Front desk & bus planner", "
                 "📊 Before vs after", "📈 Arrival forecast (real data)", "🔌 Integration & event log",
                 "ℹ️ About"])
 
-# ---- Tab 1: Housekeeping board ------------------------------------------------------------------
 with tabs[0]:
     fc = simulation.forecast_at(res_after, t) if after else {}
     legend = "".join(
@@ -201,7 +192,7 @@ with tabs[0]:
             tip = f"{n} {r.room_type}: {s}"
             if r.fault and s == "Out of order":
                 tip += f" ({r.fault})"
-            html.append(f"<div class='rr-room' title='{tip}' style='background:{STATUS_COLORS[s]};color:{fg}'>"
+            html.append(f"<div class='rr-room' title='{escape(tip, quote=True)}' style='background:{STATUS_COLORS[s]};color:{fg}'>"
                         f"<b>{n}</b><br>{sub}</div>")
     html.append("</div>")
     st.markdown("".join(html), unsafe_allow_html=True)
@@ -228,7 +219,6 @@ with tabs[0]:
         st.markdown("**Housekeepers**")
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
-# ---- Tab 2: Front desk and bus planner ------------------------------------------------------------
 with tabs[1]:
     c1, c2 = st.columns([1.1, 1])
     with c1:
@@ -245,7 +235,7 @@ with tabs[1]:
             rows.append({"Guest": ar.guest, "ETA": fmt_time(ar.eta), "Room type": ar.room_type,
                          "Promised by": fmt_time(a.promise), "Status": status,
                          "Waited (min)": str(round(a.wait)) if a.assigned_at is not None and a.assigned_at <= t else "",
-                         "Early check-in": ("Sold ₹500" if a.early_accepted else "Offered" if a.early_offer else "")})
+                         "Early check-in": (f"Sold ₹{C.EARLY_CHECKIN_FEE}" if a.early_accepted else "Offered" if a.early_offer else "")})
         df_arr = pd.DataFrame(rows)
         only_groups = st.toggle("Show group rooms", value=False)
         if not only_groups:
@@ -270,13 +260,8 @@ with tabs[1]:
             st.info(f"This bus arrived at {fmt_time(g.eta)}. {len(done)} of {g.rooms} rooms handed over by {fmt_time(t)}. "
                     "The plan below shows what could still be allocated now.")
         needs = [a.arrival.room_type for a in res_after.arrivals if a.arrival.group == g.name]
-        taken = {n for n, r in res_after.rooms.items() if r.assigned_at is not None and r.assigned_at <= t}
-        cands = [allocation.Candidate(n, r.floor, r.room_type, t)
-                 for n, r in res_after.rooms.items() if room_status(r, t) == "Ready" and n not in taken]
-        if after:
-            for n, p in simulation.forecast_at(res_after, t).items():
-                r = res_after.rooms[n]
-                cands.append(allocation.Candidate(n, r.floor, r.room_type, p))
+        # CR1: rooms from the mode shown
+        cands = simulation.planner_candidates(res, t, use_forecast=after)
         plan = allocation.allocate_group(needs, cands, eta)
         got = [s for s in plan if s.room is not None]
         on_time = [s for s in got if s.late_min <= 0]
@@ -300,12 +285,11 @@ with tabs[1]:
         st.markdown("**Early check-in offers sent today**")
         offers = [{"Guest": a.arrival.guest, "ETA": fmt_time(a.arrival.eta),
                    "Room ready by (predicted)": fmt_time(max(a.offer_ready_at, a.arrival.eta)),
-                   "Accepted": "Yes, ₹500" if a.early_accepted else "No",
+                   "Accepted": f"Yes, ₹{C.EARLY_CHECKIN_FEE}" if a.early_accepted else "No",
                    "Roomed at": fmt_time(a.assigned_at) if a.assigned_at else "-"}
                   for a in res_after.arrivals if a.early_offer]
         st.dataframe(pd.DataFrame(offers), hide_index=True, width="stretch")
 
-# ---- Tab 3: Guest requests ----------------------------------------------------------------------------
 with tabs[2]:
     c1, c2 = st.columns([1, 1.2])
     with c1:
@@ -379,7 +363,6 @@ with tabs[2]:
         st.caption(f"Rule-based tagger on the {len(bank)} test messages: department correct {d_acc:.0f}%, "
                    f"urgency correct {u_acc:.0f}%. Messages in English, Hindi, Hinglish, Thai and Vietnamese.")
 
-# ---- Tab 4: Before vs after ----------------------------------------------------------------------------
 with tabs[3]:
     kb, ka = res_before.kpis, res_after.kpis
     metrics = [
@@ -440,7 +423,6 @@ with tabs[3]:
                f"for a simple average. Live room-ready forecast ~1 hour ahead: average error {acc['mae_1h_ahead']:.0f} min, "
                f"{acc['pct_1h_within_15']:.0f}% within 15 min. All numbers come from simulated data with stated assumptions.")
 
-# ---- Tab 5: Arrival forecast on real data ------------------------------------------------------------
 with tabs[4]:
     df, cm = get_cancel_model()
     st.markdown("**Will tomorrow's bookings actually show up?**  Real public data: Hotel Booking Demand "
@@ -480,7 +462,6 @@ with tabs[4]:
     st.caption("Honest note: this is non-Indian data used to show the method. The deposit-type field is left out "
                "because of a known quirk in this dataset. A pilot would retrain on the hotel's own PMS history.")
 
-# ---- Tab 6: Integration and event log ----------------------------------------------------------------
 with tabs[5]:
     st.markdown("**Architecture: a thin layer over the existing PMS (strangler pattern)**")
     st.image(str(ROOT / "docs" / "diagrams" / "roomready_architecture_prototype.png"), width="stretch")
@@ -534,7 +515,6 @@ with tabs[5]:
             st.session_state.tickets = []
             st.rerun()
 
-# ---- Tab 7: About --------------------------------------------------------------------------------------
 with tabs[6]:
     st.markdown(f"""
 **Problem.** In Bodh Gaya's peak season, pilgrim groups check out early and new groups arrive by bus around

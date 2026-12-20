@@ -1,4 +1,4 @@
-"""The sensitivity script must restore config.py values and keep RoomReady ahead under kinder assumptions."""
+"""Sensitivity script restores config and keeps RoomReady ahead."""
 
 import sys
 from pathlib import Path

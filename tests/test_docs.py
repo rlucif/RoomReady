@@ -1,4 +1,4 @@
-"""Documentation checks: fail the build when code and docs drift apart."""
+"""Fail when code and docs drift apart."""
 
 import re
 import sys

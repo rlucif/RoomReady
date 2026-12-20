@@ -1,9 +1,4 @@
-"""Generate one simulated hotel day: rooms, departures, arrivals and guest messages.
-
-The day is built around Bodh Gaya's peak-season pattern: pilgrim tour groups
-leave early after morning prayers at the Mahabodhi Temple, and new groups
-arrive by bus around midday, so many rooms must turn over at once.
-"""
+"""Generate one simulated hotel day: rooms, departures, arrivals and guest messages."""
 
 from __future__ import annotations
 
@@ -23,14 +18,14 @@ class Room:
 @dataclass
 class Departure:
     room: int
-    checkout: int            # minute the guest actually leaves
-    expected_checkout: int   # what the hotel expects at the start of the day
+    checkout: int
+    expected_checkout: int
     nights: int
     group: str | None
     full_linen: bool
-    fault: str | None        # fault that will be discovered while cleaning
-    fault_fix: int           # minutes a technician needs to fix it
-    noise: float             # multiplicative noise on clean time (the unpredictable part)
+    fault: str | None  # found while cleaning
+    fault_fix: int
+    noise: float  # hidden clean-time noise
 
 
 @dataclass
@@ -136,10 +131,10 @@ def generate_day(seed: int = 7) -> Scenario:
     rng.shuffle(numbers)
 
     vacant_ready = sorted(numbers[:5])
-    departure_rooms = numbers[5:50]          # 45 departures
-    stayovers = sorted(numbers[50:])          # occupied, staying on
+    departure_rooms = numbers[5:50]
+    stayovers = sorted(numbers[50:])
 
-    # Vietnamese pilgrims leave after early prayers and breakfast: 18 rooms, mostly Standard
+    # Vietnamese group checks out after prayers
     group_out = [n for n in departure_rooms if by_number[n].room_type == "Standard"][:16]
     group_out += [n for n in departure_rooms if by_number[n].room_type == "Deluxe"][:2]
     group_out_set = set(group_out)
@@ -151,7 +146,7 @@ def generate_day(seed: int = 7) -> Scenario:
             checkout = rng.randint(7 * 60 + 15, 8 * 60 + 15)
             nights = 2
         else:
-            # FIT checkouts: most between 08:30 and 11:00, a few late
+            # FIT: mostly 08:30-11:00
             checkout = int(_clip(rng.gauss(10 * 60, 55), 8 * 60 + 15, 12 * 60 + 30))
             nights = rng.choice([1, 1, 2, 2, 3, 4])
         fault = None
@@ -178,7 +173,7 @@ def generate_day(seed: int = 7) -> Scenario:
             rt = "Deluxe" if i < (3 if g.rooms > 15 else 2) else "Standard"
             arrivals.append(Arrival(f"{g.country[:2].upper()}{i + 1:02d}", f"{g.name} room {i + 1}",
                                     g.eta, rt, g.name, 2))
-    # 16 individual (FIT) guests, six of them arriving before standard check-in
+    # 16 FIT guests, 6 arrive early
     for i in range(16):
         if i < 6:
             eta = rng.randint(9 * 60, 13 * 60 + 15)

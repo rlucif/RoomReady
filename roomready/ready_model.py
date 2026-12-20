@@ -1,10 +1,4 @@
-"""Room-ready time model.
-
-Predicts how long a departure room takes to clean, from the facts the system
-knows when the guest checks out. It is trained on simulated housekeeping logs
-(60 past days), because no public dataset records hotel cleaning times. In a
-real pilot the same code would train on the hotel's own event log.
-"""
+"""Room-ready time model."""
 
 from __future__ import annotations
 
@@ -95,5 +89,5 @@ def train(days: int = 60, seed: int = 11) -> ReadyModel:
     m.fit(train_df[FEATURES], train_df.minutes)
     mae = mean_absolute_error(test_df.minutes, m.predict(test_df[FEATURES]))
     baseline = mean_absolute_error(test_df.minutes, np.full(len(test_df), train_df.minutes.mean()))
-    m.fit(df[FEATURES], df.minutes)   # refit on all history for use
+    m.fit(df[FEATURES], df.minutes)
     return ReadyModel(m, float(mae), float(baseline), len(df))

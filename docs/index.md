@@ -7,7 +7,7 @@ Start with what you need:
 | Run the app or demo it | [README](../README.md), then the [runbook](runbook.md) |
 | Understand the architecture in 2 minutes | [ARCHITECTURE.md](../ARCHITECTURE.md) and the [diagrams](diagrams/) |
 | Know why it is built this way | [ADR-0001](adr/0001-prototype-architecture.md) (prototype), [ADR-0002](adr/0002-event-log-source-of-truth.md) (event log), [ADR-0003](adr/0003-pilot-platform.md) (pilot) |
-| See what a reviewer would challenge, and what was fixed | [System design review](system-design-review.md) |
+| See what a reviewer would challenge, and what was fixed | [System design review](system-design-review.md) (architecture) and [code review](code-review.md) (code) |
 | Change or extend the code | [Module guide](modules.md) |
 | Know what an event or KPI means | [Data dictionary](data-dictionary.md) |
 | Know which numbers are simulated, and whether the result holds if they are wrong | [Assumptions](assumptions.md) and the [sensitivity test](sensitivity.md) |

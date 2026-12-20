@@ -1,17 +1,4 @@
-"""Sensitivity test: does RoomReady still help if our simulated assumptions are wrong?
-
-The hotel-operations numbers in roomready/config.py are simulated, not measured.
-This script re-runs the same 10 simulated days (seeds 1-10, as in the app's
-KPI tab) under kinder and harsher settings, in both modes:
-
-  before = today's manual WhatsApp process
-  after  = RoomReady
-
-and writes docs/sensitivity.md plus data/sensitivity.csv.
-
-Run from the project folder, inside the venv:
-    python scripts/sensitivity.py
-"""
+"""Re-run seeds 1-10 under kinder/harsher assumptions. Usage: python scripts/sensitivity.py"""
 
 from __future__ import annotations
 
@@ -36,7 +23,7 @@ def _scale_pair(pair, f):
 
 
 def manual(f_relay: float, lost: float, round_min: int) -> dict:
-    """Settings for the manual (before) process. f_relay scales every hand-off delay."""
+    """Manual-process settings; f_relay scales hand-off delays."""
     return {
         "MANUAL_CHECKOUT_RELAY": _scale_pair(C.MANUAL_CHECKOUT_RELAY, f_relay),
         "MANUAL_READY_RELAY": _scale_pair(C.MANUAL_READY_RELAY, f_relay),
@@ -61,7 +48,7 @@ def staff(n: int) -> dict:
     return {"HOUSEKEEPERS": hks}
 
 
-# name, group, what changes, config overrides, bus shift in minutes (+ = later)
+# name, group, change, config overrides, bus shift (min)
 SCENARIOS = [
     ("Base case", "Base", "Values in config.py", {}, 0),
     ("Manual process a bit better", "Manual process", "Hand-offs 25% faster, 8% of requests lost, floor check every 45 min",
@@ -116,7 +103,7 @@ def shift_buses(scn, minutes: int):
 def run_one(overrides: dict, bus_shift: int) -> pd.DataFrame:
     rows = []
     with patched(overrides):
-        model = ready_model.train()   # a hotel would train on its own history
+        model = ready_model.train()
         for s in SEEDS:
             scn = shift_buses(scenario.generate_day(s), bus_shift)
             for mode in ("before", "after"):
@@ -148,8 +135,7 @@ def main() -> pd.DataFrame:
 
 
 def write_svg(res: pd.DataFrame):
-    """Dumbbell chart for a slide: before (grey) vs after (blue), two panels. Plain SVG, no extra packages.
-    For a PNG, open the SVG in a browser and screenshot it, as with docs/diagrams."""
+    """Dumbbell chart, before (grey) vs after (blue), as plain SVG."""
     from html import escape
     W, top, rh, lab = 1600, 190, 52, 400
     H = top + rh * len(res) + 60

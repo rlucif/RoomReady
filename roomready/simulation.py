@@ -1,18 +1,4 @@
-"""Minute-by-minute simulation of the 06:00 to 20:00 hotel day, in two modes.
-
-before  The manual process: checkouts and ready rooms are relayed by phone and
-        WhatsApp, the supervisor inspects once an hour, housekeepers clean in
-        room-number order, technicians work first come first served, and early
-        check-in is given away free when a room happens to be free.
-after   RoomReady: PMS events arrive instantly through the adapter, housekeepers
-        are told which room to clean next (the one the next arrival needs),
-        inspection is a one-tap check, guest messages are tagged and routed with
-        SLA timers, groups are allocated by the assignment model, and early
-        arrivals are offered paid early check-in when a room is predicted ready.
-
-Both modes replay the same day (same checkouts, same hidden clean times, same
-faults), so the difference in KPIs comes only from the process.
-"""
+"""Minute-by-minute simulation of the 06:00 to 20:00 hotel day, in two modes."""
 
 from __future__ import annotations
 
@@ -52,7 +38,7 @@ class RoomRecord:
     fix_start: int | None = None
     fix_end: int | None = None
     inspected: int | None = None
-    ready_known: int | None = None       # when the front desk can sell the room
+    ready_known: int | None = None  # sellable from
     assigned_to: str | None = None
     assigned_at: int | None = None
     predicted_at_checkout: float | None = None
@@ -103,7 +89,7 @@ class SimResult:
     events: list[Event] = field(default_factory=list)
     native_samples: list[tuple[dict, Event]] = field(default_factory=list)
     kpis: dict = field(default_factory=dict)
-    pred_log: list[tuple[int, int, float]] = field(default_factory=list)   # (minute, room, predicted ready)
+    pred_log: list[tuple[int, int, float]] = field(default_factory=list)  # (t, room, pred)
 
 
 @dataclass
@@ -116,14 +102,12 @@ class _HK:
 
 @dataclass
 class _Job:
-    kind: str          # "fault" or "request"
-    ref: int           # room number or request index
+    kind: str  # "fault" | "request"
+    ref: int
     available: int
     priority: int
     work: int
 
-
-# ---- Prediction ------------------------------------------------------------------
 
 def predict_ready_times(res_rooms: dict[int, RoomRecord], t: int, model: ReadyModel,
                         mode: str = "after", priority: list[int] | None = None) -> dict[int, float]:
@@ -166,8 +150,6 @@ def predict_ready_times(res_rooms: dict[int, RoomRecord], t: int, model: ReadyMo
     return pred
 
 
-# ---- Simulation --------------------------------------------------------------------
-
 def _uniform(rng, rng_pair):
     return rng.randint(*rng_pair)
 
@@ -198,7 +180,7 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
     events: list[Event] = []
     native_samples: list[tuple[dict, Event]] = []
     group_floors: dict[str, list[int]] = {}
-    pending_inspect: list[tuple[int, int]] = []    # (room, ready-for-inspection minute) in before mode
+    pending_inspect: list[tuple[int, int]] = []  # (room, minute)
     pred_log: list[tuple[int, int, float]] = []
 
     msgs = {m.minute: [] for m in scn.messages}
@@ -246,11 +228,10 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
             return None
         if after:
             prio = demand_priority(m)
-            top = prio[:2]          # among the two most urgent, prefer the housekeeper's own floor
+            top = prio[:2]  # prefer own floor
             cands = [rooms[n] for n in top]
             same = [r for r in cands if r.floor == h.floor]
             return same[0] if same else cands[0]
-        # before: own floor in room-number order, else nearest floor
         dirty.sort(key=lambda r: (abs(r.floor - h.floor), r.room))
         return dirty[0]
 
@@ -264,14 +245,14 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
         native, canon = ingest_pms_event(ev, adapter)
         events.append(canon)
 
-    # Start-of-day snapshot from the PMS (as after the night audit): every room's status
+    # PMS snapshot after night audit
     for r in rooms.values():
         status = "Due out" if r.departure else ("Ready" if r.ready_known is not None else "Occupied")
         events.append(Event(C.DAY_START, "ROOM_SNAPSHOT", r.room, "pms",
                             {"status": status, "type": r.room_type, "floor": r.floor}))
 
     for m in range(C.DAY_START, SIM_END + 1):
-        # 0. every 15 minutes, log the live ready-time forecast (after mode) for accuracy checks
+        # 0. forecast log (every 15 min)
         if after and m % 15 == 0 and m <= C.DAY_END:
             for room_no, p in predict_ready_times(rooms, m, model, priority=demand_priority(m)).items():
                 pred_log.append((m, room_no, p))
@@ -373,7 +354,7 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
                 events.append(Event(m, "HK_ASSIGNED", r.room, "roomready" if after else "whatsapp",
                                     {"hk": h.hk.name}))
 
-        # 7. early check-in offers (after mode): two hours before an early FIT arrival
+        # 7. early check-in offers
         if after:
             for a in arrivals:
                 ar = a.arrival
@@ -394,7 +375,7 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
                             a.early_accepted = True
                             a.promise = ar.eta
 
-        # 8. front desk assigns rooms to guests who are here
+        # 8. front desk assigns rooms
         waiting = [a for a in arrivals if a.room is None and a.arrival.eta <= m]
         if waiting:
             waiting.sort(key=lambda a: (a.arrival.eta, a.arrival.arrival_id))
@@ -434,7 +415,7 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
                 assign(a, r, m)
                 free.remove(r)
 
-    # escalations (after mode: SLA timer fires if the request is still open)
+    # SLA escalations
     for rr in requests:
         limit = rr.created + C.SLA_MIN[rr.tag.urgency]
         if after and (rr.closed is None or rr.closed > limit):
@@ -444,18 +425,16 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
         if rr.closed is not None:
             events.append(Event(rr.closed, "REQUEST_CLOSED", rr.msg.room, "staff",
                                 {"req_id": rr.msg.msg_id, "text": rr.msg.text}))
-    if not after:   # manual process: the release time is only known after the run
+    if not after:
         for r in rooms.values():
             if r.departure and r.ready_known is not None:
                 events.append(Event(r.ready_known, "ROOM_READY", r.room, "supervisor", {}))
-    events.sort(key=lambda e: e.minute)     # stable: same-minute events keep the order they happened in
+    events.sort(key=lambda e: e.minute)
 
     res = SimResult(mode, scn, rooms, arrivals, requests, events, native_samples, pred_log=pred_log)
     res.kpis = compute_kpis(res)
     return res
 
-
-# ---- KPIs -------------------------------------------------------------------------------
 
 def compute_kpis(res: SimResult) -> dict:
     deps = [r for r in res.rooms.values() if r.departure]
@@ -493,12 +472,7 @@ def _mean(xs):
 
 
 def prediction_accuracy(res: SimResult) -> dict:
-    """How close the live forecast was to the actual ready time, by how far ahead it was made.
-
-    The forecast is refreshed every 15 minutes. 'At checkout' is the first
-    forecast for a room (often hours ahead); '~1 hour ahead' is what the front
-    desk uses to promise a room to an arriving guest or bus.
-    """
+    """How close the live forecast was to the actual ready time, by how far ahead it was made."""
     actual = {r.room: r.ready_known for r in res.rooms.values() if r.departure and r.ready_known}
     at_checkout = [abs(r.predicted_at_checkout - r.ready_known) for r in res.rooms.values()
                    if r.departure and r.predicted_at_checkout is not None and r.ready_known is not None]
@@ -513,8 +487,6 @@ def prediction_accuracy(res: SimResult) -> dict:
     }
 
 
-# ---- Board status -------------------------------------------------------------------------
-
 STATUS_ORDER = ["Occupied", "Due out", "Dirty", "Cleaning", "Out of order", "Clean, not released", "Ready", "Arrived"]
 STATUS_COLORS = {
     "Occupied": "#b0b7c3", "Due out": "#c9b6f2", "Dirty": "#ef6f6c", "Cleaning": "#f7a541",
@@ -525,7 +497,7 @@ STATUS_COLORS = {
 def room_status(r: RoomRecord, t: int) -> str:
     """Actual status of a room at minute t."""
     if not r.departure:
-        if r.ready_known is not None:            # vacant and clean at the start of the day
+        if r.ready_known is not None:
             return "Arrived" if (r.assigned_at is not None and r.assigned_at <= t) else "Ready"
         return "Occupied"
     if t < r.checkout:
@@ -545,6 +517,14 @@ def room_status(r: RoomRecord, t: int) -> str:
 
 def sellable_at(res: SimResult, t: int) -> list[RoomRecord]:
     return [r for r in res.rooms.values() if room_status(r, t) == "Ready"]
+
+
+def planner_candidates(res: SimResult, t: int, use_forecast: bool) -> list[Candidate]:
+    """Rooms the bus planner may offer at minute t, from the run being shown."""
+    cands = [Candidate(n, r.floor, r.room_type, t) for n, r in res.rooms.items() if room_status(r, t) == "Ready"]
+    if use_forecast:
+        cands += [Candidate(n, res.rooms[n].floor, res.rooms[n].room_type, p) for n, p in forecast_at(res, t).items()]
+    return cands
 
 
 def forecast_at(res: SimResult, t: int) -> dict[int, float]:

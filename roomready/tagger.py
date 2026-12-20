@@ -1,11 +1,4 @@
-"""Guest-message tagger: language, department, urgency and room number.
-
-Default method is transparent keyword rules covering English, Hindi
-(Devanagari), Hinglish, Thai and Vietnamese, the languages a Bodh Gaya pilgrim
-hotel actually receives. If a local Ollama model is running and the
-ROOMREADY_LLM_MODEL environment variable names it, the tagger asks the model
-first and falls back to the rules on any error, so the demo never depends on it.
-"""
+"""Guest-message tagger: language, department, urgency and room number."""
 
 from __future__ import annotations
 
@@ -95,14 +88,16 @@ def detect_language(text: str) -> str:
 
 
 def _contains(text: str, kw: str) -> bool:
-    # Latin keywords match on word boundaries; other scripts match as substrings
+    # word boundaries for Latin script only
     if re.fullmatch(r"[a-z0-9 /\-]+", kw):
         return re.search(r"(?<![a-z])" + re.escape(kw) + r"(?![a-z])", text) is not None
     return kw in text
 
 
 def extract_room(text: str) -> int | None:
-    m = re.search(r"(?<!\d)([1-4](?:0[1-9]|[12]\d|30))(?!\d)", text)
+    # room 101-430, not a quantity or time
+    m = re.search(r"(?<![\d:.])([1-4](?:0[1-9]|[12]\d|30))(?![\d:.])(?!\s*(?:min|mins|minutes|people|pax|log|rs|₹))",
+                  text, re.I)
     return int(m.group(1)) if m else None
 
 
@@ -117,7 +112,7 @@ def tag_rules(text: str) -> TagResult:
     best = max(scores, key=scores.get)
     total = sum(scores.values())
     if total == 0:
-        best, conf = "Front desk", 0.3          # unknown requests go to a human at the desk
+        best, conf = "Front desk", 0.3
     else:
         conf = round(scores[best] / total, 2)
 

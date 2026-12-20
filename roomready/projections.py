@@ -1,10 +1,4 @@
-"""Read models built only from the event log.
-
-This is what makes the event log the single source of truth: the housekeeping
-board and the operational KPIs in RoomReady mode are rebuilt by replaying
-events, not read from the simulator's internal records. tests/test_roomready.py
-checks that the replayed state matches the simulator minute by minute.
-"""
+"""Read models built only from the event log."""
 
 from __future__ import annotations
 
@@ -13,7 +7,6 @@ from collections.abc import Iterable
 from . import config as C
 from .integration import Event
 
-# How each event moves a room on the board
 TRANSITIONS = {
     "CHECKED_OUT": "Dirty",
     "HK_ASSIGNED": "Cleaning",
@@ -66,6 +59,5 @@ def kpis(events: Iterable[Event]) -> dict:
         "avg_turnaround_min": sum(turn) / len(turn) if turn else 0.0,
         "rooms_ready_by_1400": sum(1 for m in ready.values() if m <= C.STANDARD_CHECKIN),
         "ooo_room_hours": ooo_min / 60,
-        # uses the urgency RoomReady assigned (the only urgency a live system knows)
         "pct_requests_in_sla_tagged": 100 * len(in_sla) / max(1, len(created)),
     }

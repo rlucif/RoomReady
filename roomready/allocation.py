@@ -1,17 +1,4 @@
-"""Group room allocation as an assignment (matching) problem.
-
-A tour group needs K rooms of given types. Each candidate room has a type, a
-floor and a predicted ready time. We build a cost matrix (group slot x room)
-and solve it with the Hungarian algorithm (scipy's linear_sum_assignment), the
-same assignment method as the platform-matching numericals in Session 6.
-
-Cost of giving room r to slot s:
-    lateness   minutes the room is predicted to be ready after the bus ETA (x1)
-    upgrade    room type above what was booked (x15 per step; lost upsell)
-    spread     floors away from the group's target floor (x8; tour leaders want
-               the group together)
-A room below the booked type is not allowed.
-"""
+"""Group room allocation as an assignment (matching) problem."""
 
 from __future__ import annotations
 
@@ -32,7 +19,7 @@ class Candidate:
     room: int
     floor: int
     room_type: str
-    ready_at: float          # predicted (or actual) minute the room is ready
+    ready_at: float  # minute the room is ready
 
 
 @dataclass

@@ -1,10 +1,4 @@
-"""Generate RoomReady architecture diagrams (prototype and pilot) as SVG.
-
-Usage (from this folder):  python make_diagrams.py .
-This writes roomready_architecture_prototype.svg and roomready_architecture_pilot.svg.
-For PNGs (slides), open an SVG in a browser and take a full-size screenshot, or use any SVG-to-PNG
-converter at 1600x900 (2x for sharp slides). Keep the boxes in step with docs/modules.md.
-"""
+"""Architecture diagrams as SVG. Usage: python make_diagrams.py ."""
 import sys
 from html import escape
 
@@ -87,7 +81,6 @@ def build(mode):
     text(40, 52, title, 28, "bold")
     text(40, 84, sub, 15.5, fill=MUTED)
 
-    # group frame around the RoomReady layer
     out.append('<rect x="303" y="118" width="874" height="612" rx="16" fill="none" stroke="#3f9b5e" '
                'stroke-width="1.5" stroke-dasharray="4 5"/>')
     text(1163, 136, "RoomReady layer", 13, "bold", "end", "#3f9b5e")
@@ -97,7 +90,7 @@ def build(mode):
     column_header(4, "Decide")
     column_header(5, "Screens for staff")
 
-    # Column 1: existing systems (unchanged)
+    # 1: existing systems
     if P:
         box(1, 190, 120, "existing", "Hotel PMS", ["OPERA / eZee / IDS Next", "bookings, check-in/out"], "simulated")
         box(1, 425, 120, "existing", "Guest messages", ["WhatsApp, chat, phone", "En · Hi · Hinglish · Thai · Vi"], "simulated")
@@ -107,7 +100,7 @@ def build(mode):
         box(1, 425, 120, "existing", "Guest messages", ["WhatsApp Business API,", "in-room QR chat"], "Meta API")
         box(1, 610, 100, "existing", "Booking history", ["the hotel's own PMS history"], "own data")
 
-    # Column 2: integration
+    # 2: integration
     if P:
         box(2, 190, 130, "integration", "PMS adapters", ["one small class per vendor;", "native message → one", "canonical event"], "Python")
         box(2, 425, 120, "integration", "Message tagger", ["language, department,", "urgency, room number"], "rules + opt. LLM")
@@ -115,7 +108,7 @@ def build(mode):
         box(2, 190, 130, "integration", "Integration service", ["one adapter per PMS;", "retries, de-duplication,", "audit trail"], "Azure Functions")
         box(2, 425, 120, "integration", "Language service", ["multilingual tagging,", "Hindi voice notes"], "Azure AI")
 
-    # Column 3: event log
+    # 3: event log
     x3, w3 = COLS[3]
     lt = "Event log" if P else "Event store + queue"
     box(3, 190, 370, "log", lt, [], "SQLite" if P else "Azure SQL + Service Bus")
@@ -126,7 +119,7 @@ def build(mode):
         out.append(f'<rect x="{x3 + 14}" y="{258 + i * 28}" width="{w3 - 28}" height="22" rx="5" fill="#ffffff" stroke="#e2c86a"/>')
         text(x3 + 24, 274 + i * 28, e, 11.5, "600", style='font-family="Consolas, Menlo, monospace"')
 
-    # Column 4: decide
+    # 4: decide
     if P:
         box(4, 190, 180, "rules", "Rules engine", ["which room to clean next", "(the one the next guest needs);",
                                                    "assign requests, SLA timers,", "escalate, block faulty rooms"], "automation")
@@ -140,7 +133,7 @@ def build(mode):
         box(4, 495, 70, "ai", "Group allocation", ["same solver, as an API"], "Python API")
         box(4, 610, 100, "ai", "No-show forecast", ["trained on own history;", "flags group blocks"], "Azure ML")
 
-    # Column 5: screens
+    # 5: screens
     if P:
         box(5, 190, 85, "screen", "Housekeeping board", ["room status + predicted ready time"], "Streamlit")
         box(5, 290, 80, "screen", "Guest chat", ["tagged, routed, timed requests"], "Streamlit")
@@ -152,9 +145,8 @@ def build(mode):
         box(5, 420, 100, "screen", "Front desk & bus planner", ["web panel next to the PMS", "screen; operator alerts"], "web app")
         box(5, 610, 100, "screen", "Manager dashboard", ["KPIs across shifts", "and properties"], "Power BI")
 
-    # Arrows (x positions derived from the column layout)
-    r = {c: COLS[c][0] + COLS[c][1] for c in COLS}   # right edge
-    l = {c: COLS[c][0] for c in COLS}                # left edge
+    r = {c: COLS[c][0] + COLS[c][1] for c in COLS}
+    l = {c: COLS[c][0] for c in COLS}
     mid = lambda a, b: (r[a] + l[b]) / 2
     arrow([(r[1], 250), (l[2] - 4, 250)], "events", mid(1, 2), 240)
     arrow([(r[1], 485), (l[2] - 4, 485)], "text", mid(1, 2), 475)
@@ -173,7 +165,7 @@ def build(mode):
     arrow([(cx3, 560), (cx3, 588), (cx5, 588), (cx5, 606)], "every event → before-vs-after KPIs", 1010, 580)
     arrow([(r[1], 660), (l[4] - 4, 660)], "past bookings (train)", (r[1] + l[3]) / 2 + 60, 650)
     arrow([(r[4], 660), (l[5] - 4, 660)], "expected", mid(4, 5), 650)
-    # write-back to the PMS, routed around the whole figure
+    # write-back to the PMS
     arrow([(r[5], 470), (1582, 470), (1582, 770), (20, 770), (20, 250), (l[1] - 4, 250)],
           "check-in posted back to the PMS through the adapter (the PMS stays the system of record)",
           800, 762, dashed=True)

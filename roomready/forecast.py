@@ -1,15 +1,4 @@
-"""Arrival forecast on REAL public data: which bookings will actually show up?
-
-Dataset: Hotel Booking Demand (Antonio, Almeida & Nunes, 2019, Data in Brief,
-CC BY 4.0), about 1.19 lakh bookings from two hotels in Portugal, 2015-2017.
-It is not Indian data, so we use it to prove the method, not to make claims
-about Bodh Gaya. In a pilot, the same model would train on the hotel's own PMS
-history.
-
-Why it matters for RoomReady: tour-group blocks cancel far more often than
-individual bookings, so the housekeeping plan should be built on expected
-arrivals, and the hotel should reconfirm risky group blocks with the operator.
-"""
+"""Arrival forecast on REAL public data: which bookings will actually show up?"""
 
 from __future__ import annotations
 
@@ -24,8 +13,7 @@ from sklearn.model_selection import train_test_split
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "hotel_bookings.csv.gz"
 
-# deposit_type is left out on purpose: in this dataset "Non Refund" bookings cancel ~99% of the time,
-# a known quirk that would dominate the model without being plausible for an Indian hotel.
+# deposit_type left out: "Non Refund" cancels ~99% here, a dataset quirk.
 FEATURES = ["lead_time", "market_segment", "distribution_channel", "customer_type",
             "previous_cancellations", "booking_changes", "total_of_special_requests", "adults",
             "is_repeated_guest", "days_in_waiting_list", "stays_in_week_nights", "stays_in_weekend_nights"]

@@ -92,5 +92,5 @@ scripts/venv_check.py      Used by the run scripts: is .venv from this folder, a
 tests/                     Code tests + documentation checks
 ARCHITECTURE.md            One-page architecture overview
 CHANGELOG.md               What changed, when and why
-docs/                      Index, ADRs, design review, module guide, data dictionary, runbook, diagrams
+docs/                      Index, ADRs, design and code reviews, module guide, data dictionary, runbook, diagrams
 ```

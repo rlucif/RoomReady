@@ -1,4 +1,4 @@
-"""Tests for the RoomReady prototype. Run with:  python -m pytest -q"""
+"""RoomReady tests: python -m pytest -q"""
 
 import sys
 from collections import Counter
@@ -21,8 +21,6 @@ def day(model):
     scn = scenario.generate_day(7)
     return scn, simulation.run(scn, model, "before"), simulation.run(scn, model, "after")
 
-
-# ---- Tagger ---------------------------------------------------------------------------
 
 def test_tagger_department_accuracy_on_message_bank():
     bank = scenario.MESSAGE_BANK
@@ -53,8 +51,6 @@ def test_tagger_falls_back_to_rules_when_llm_unreachable(monkeypatch):
     assert tagger.tag("Please send 2 extra towels").method == "rules"
 
 
-# ---- Integration layer -------------------------------------------------------------------
-
 @pytest.mark.parametrize("name", list(integration.ADAPTERS))
 def test_adapters_round_trip(name):
     ad = integration.ADAPTERS[name]
@@ -76,11 +72,11 @@ def test_event_log_is_idempotent_and_streams_are_isolated(tmp_path):
     base = integration.EventLog(tmp_path / "log.sqlite", "day1")
     evs = [integration.Event(400, "CHECKED_OUT", 101), integration.Event(410, "HK_ASSIGNED", 101)]
     assert base.extend(evs) == 2
-    assert base.extend(evs) == 0                      # a retried webhook is ignored
+    assert base.extend(evs) == 0  # retry ignored
     other = base.for_stream("day2")
     other.append(integration.Event(400, "CHECKED_OUT", 202))
     other.clear()
-    assert base.count() == 2 and other.count() == 0   # clearing one day never touches another
+    assert base.count() == 2 and other.count() == 0  # days isolated
 
 
 def test_malformed_pms_message_becomes_ingest_error():
@@ -108,8 +104,6 @@ def test_every_emitted_event_type_is_known(day):
         assert {e.type for e in res.events} <= integration.EVENT_TYPES
 
 
-# ---- Allocation ----------------------------------------------------------------------------
-
 def test_allocation_never_downgrades_and_prefers_on_time_rooms():
     cands = [
         allocation.Candidate(101, 1, "Standard", 600),
@@ -118,7 +112,7 @@ def test_allocation_never_downgrades_and_prefers_on_time_rooms():
         allocation.Candidate(301, 3, "Standard", 600),
     ]
     plan = allocation.allocate_group(["Deluxe", "Standard"], cands, eta=630)
-    assert plan[0].room == 201                          # only Deluxe available for the Deluxe slot
+    assert plan[0].room == 201
     assert plan[1].room in (101, 301) and plan[1].late_min == 0
 
 
@@ -127,8 +121,6 @@ def test_allocation_keeps_group_together():
     plan = allocation.allocate_group(["Standard"] * 3, cands, eta=630, target_floor=2)
     assert {s.floor for s in plan} == {2}
 
-
-# ---- Simulation ----------------------------------------------------------------------------
 
 def test_simulation_is_deterministic(model):
     scn = scenario.generate_day(3)
@@ -168,8 +160,6 @@ def test_forecast_one_hour_ahead_is_useful(day):
     acc = simulation.prediction_accuracy(day[2])
     assert acc["n_1h"] > 20 and acc["mae_1h_ahead"] < 25
 
-
-# ---- Real-data forecast ----------------------------------------------------------------------
 
 def test_cancellation_model_on_real_data():
     df = forecast.load()

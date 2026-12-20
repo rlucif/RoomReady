@@ -1,17 +1,6 @@
-"""Check that the project's .venv still belongs to this folder and has the packages.
+"""Check .venv belongs to this folder and has the packages (stdlib only).
 
-A Python virtual environment is not relocatable: its activate scripts and its .exe
-launchers (streamlit.exe, pip.exe, ...) store the absolute folder path from the day it
-was created. After the project folder is renamed or moved, `.venv\\Scripts\\python.exe`
-still runs, but `activate` and `streamlit run ...` point at the old path and fail.
-
-The run scripts call this with the venv's own python:
-    .venv\\Scripts\\python.exe scripts\\venv_check.py      (Windows)
-    .venv/bin/python scripts/venv_check.py                (Mac / Linux)
-
-Exit codes: 0 = fine, 2 = the venv was made in another folder (rebuild it),
-3 = packages missing (install requirements.txt into the venv).
-Standard library only, so it works before anything is installed.
+Exit codes: 0 ok, 2 made in another folder (rebuild), 3 packages missing.
 """
 
 from __future__ import annotations
@@ -28,11 +17,11 @@ MOVED, MISSING = 2, 3
 
 
 def _norm(p: str | Path) -> str:
-    return os.path.normcase(os.path.normpath(os.path.abspath(str(p))))
+    return os.path.normcase(os.path.realpath(str(p)))
 
 
 def recorded_paths(venv: Path) -> list[str]:
-    """Absolute paths the venv recorded when it was created (activate scripts and launcher shebangs)."""
+    """Absolute paths stored in the activate scripts and launchers."""
     found = []
     bat = venv / "Scripts" / "activate.bat"
     if bat.exists():
@@ -46,9 +35,9 @@ def recorded_paths(venv: Path) -> list[str]:
         if launcher.exists():
             data = launcher.read_bytes()
             hits = re.findall(rb"#!\"?([^\r\n\"]+?python[^\r\n\"]*)\"?\s*[\r\n]", data)
-            if hits:   # the shebang is appended near the end of the launcher, so take the last one
+            if hits:  # shebang is near the end
                 exe = Path(hits[-1].decode("utf-8", errors="ignore").strip())
-                found.append(str(exe.parent.parent))   # ...\.venv\Scripts\python.exe -> ...\.venv
+                found.append(str(exe.parent.parent))
     return found
 
 

@@ -1,4 +1,4 @@
-"""Portability: RoomReady must run from any folder name, including spaces and "&", and survive a rename."""
+"""Portability: any folder name (spaces, "&") and renames."""
 
 import re
 import shutil

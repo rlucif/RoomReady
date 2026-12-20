@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# RoomReady: one-command local run on macOS, Linux and Git Bash on Windows.
-# The first run creates a private Python environment in .venv - nothing is installed globally.
-# It needs internet and takes 1-2 min. All paths are relative to this folder, so the folder can
-# have any name; if it is renamed or moved, the old .venv is detected and rebuilt.
+# Run RoomReady on macOS, Linux or Git Bash. Uses a local .venv (rebuilt if the folder moves).
 set -euo pipefail
 cd "$(dirname "$0")"
 

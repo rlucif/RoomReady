@@ -1,12 +1,8 @@
 @echo off
 setlocal
-REM RoomReady: one-click local run on Windows. Double-click it, or run it from Command Prompt or PowerShell.
-REM From Git Bash use ./run.sh instead: Git Bash cannot start a .bat whose folder path contains "&".
-REM The first run creates a private Python environment in .venv - nothing is installed globally.
-REM It needs internet and takes 1-2 min. All paths below are relative to this folder, so the folder
-REM can have any name; if it is renamed or moved, the old .venv is detected and rebuilt.
+REM Run RoomReady on Windows. Uses a local .venv (rebuilt if the folder moves). From Git Bash use ./run.sh.
 cd /d "%~dp0"
-REM Use Windows' own timeout and find, even when started from Git Bash (which puts its own versions first).
+REM Windows' timeout/find before Git Bash's
 set "PATH=%SystemRoot%\System32;%SystemRoot%;%PATH%"
 set "VPY=.venv\Scripts\python.exe"
 
