@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import dataclasses
+import math
 import sys
 from contextlib import contextmanager
 from pathlib import Path
@@ -134,30 +135,43 @@ def main() -> pd.DataFrame:
     return res
 
 
+def outcome(res) -> tuple[int, int]:
+    """(scenarios where RoomReady cuts the wait by 0.1 min or more, scenarios where both waits are under 0.1)."""
+    b, a = res["avg_wait_min_before"], res["avg_wait_min_after"]
+    return int((a <= b - 0.1).sum()), int(((a < 0.1) & (b < 0.1)).sum())
+
+
 def write_svg(res: pd.DataFrame):
     """Dumbbell chart, before (grey) vs after (blue), as plain SVG."""
     from html import escape
     W, top, rh, lab = 1600, 190, 52, 400
     H = top + rh * len(res) + 60
-    panels = [("avg_wait_min", "Average wait for a room (min)", 45),
-              ("group_full_min", "Bus group fully roomed (min after arrival)", 130)]
+    def axis(key):
+        # leave room after the largest value for its label
+        hi = max(res[f"{key}_before"].max(), res[f"{key}_after"].max())
+        step = 15 if hi < 50 else 30
+        return int(step * math.ceil((hi + 0.4 * step) / step)), step
+
+    panels = [("avg_wait_min", "Average wait for a room (min)", *axis("avg_wait_min")),
+              ("group_full_min", "Bus group fully roomed (min after arrival)", *axis("group_full_min"))]
     pw, gap = (W - lab - 80 - 60) / 2, 60
     ink, mut, grey, blue = "#1f2933", "#52606d", "#9aa5b1", "#2f6fb8"
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
          f'font-family="Segoe UI, Inter, Arial, sans-serif"><rect width="{W}" height="{H}" fill="#fff"/>']
     t = lambda x, y, s, sz=18, w="normal", a="start", f=ink: o.append(  # noqa: E731
         f'<text x="{x:.0f}" y="{y:.0f}" font-size="{sz}" font-weight="{w}" text-anchor="{a}" fill="{f}">{escape(s)}</text>')
-    wins = int((res["avg_wait_min_after"] < res["avg_wait_min_before"]).sum())
-    t(40, 64, f"RoomReady cuts the wait in {wins} of {len(res)} scenarios", 38, "600")
+    wins, ties = outcome(res)
+    title = f"RoomReady cuts the wait in {wins} of {len(res)} scenarios" + (f", equal in {ties}" if ties else "")
+    t(40, 64, title, 38, "600")
     t(40, 102, "Same 10 simulated days per scenario, one assumption changed at a time. All numbers simulated.", 20, f=mut)
     o.append(f'<circle cx="48" cy="138" r="9" fill="{grey}"/>')
     t(64, 145, "Today: manual WhatsApp process", 19)
     o.append(f'<circle cx="388" cy="138" r="9" fill="{blue}"/>')
     t(404, 145, "With RoomReady", 19)
-    for i, (key, title, mx) in enumerate(panels):
+    for i, (key, title, mx, step) in enumerate(panels):
         x0 = lab + 40 + i * (pw + gap)
         t(x0, top - 16, title, 19, "600")
-        for v in range(0, mx + 1, 15 if mx < 60 else 30):
+        for v in range(0, mx + 1, step):
             xx = x0 + v / mx * pw
             o.append(f'<line x1="{xx:.0f}" y1="{top}" x2="{xx:.0f}" y2="{top + rh * len(res)}" stroke="#e4e7eb"/>')
             t(xx, top + rh * len(res) + 26, str(v), 16, a="middle", f=mut)
@@ -168,7 +182,7 @@ def write_svg(res: pd.DataFrame):
         if r_i > 0 and r["group"] != res.iloc[r_i - 1]["group"]:
             o.append(f'<line x1="40" y1="{y - rh / 2:.0f}" x2="{W - 40}" y2="{y - rh / 2:.0f}" stroke="#cbd2d9"/>')
         t(40, y + 6, r["scenario"], 19, "600" if r_i in (0, len(res) - 1) else "normal")
-        for i, (key, _, mx) in enumerate(panels):
+        for i, (key, _, mx, _) in enumerate(panels):
             x0 = lab + 40 + i * (pw + gap)
             b, a = r[f"{key}_before"], r[f"{key}_after"]
             xb, xa = x0 + min(b, mx) / mx * pw, x0 + min(a, mx) / mx * pw
@@ -202,12 +216,13 @@ def write_markdown(res: pd.DataFrame):
             f"| {r['scenario']} | {r['change']} | {r['avg_wait_min_before']:.1f} → {r['avg_wait_min_after']:.1f} "
             f"| {r['group_full_min_before']:.0f} → {r['group_full_min_after']:.0f} "
             f"| {r['pct_requests_in_sla_before']:.0f} → {r['pct_requests_in_sla_after']:.0f} |")
-    wins = sum((r["avg_wait_min_after"] < r["avg_wait_min_before"]) for _, r in res.iterrows())
+    wins, ties = outcome(res)
     lines += [
         "",
         "## What it shows",
         "",
-        f"- RoomReady lowers the average wait in {wins} of {len(res)} scenarios.",
+        f"- RoomReady lowers the average wait in {wins} of {len(res)} scenarios"
+        + (f"; in {ties} neither process has a real wait (both under 0.1 min)." if ties else "."),
         f"- Base case: wait {base['avg_wait_min_before']:.1f} → {base['avg_wait_min_after']:.1f} min, "
         f"bus group fully roomed {base['group_full_min_before']:.0f} → {base['group_full_min_after']:.0f} min.",
         f"- Least favourable case (manual process twice as good, more staff, faster cleaning, later buses): "

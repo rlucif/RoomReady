@@ -51,6 +51,7 @@ class ArrivalRecord:
     early_offer: bool = False
     early_accepted: bool = False
     offer_ready_at: float | None = None
+    offer_room: int | None = None
     room: int | None = None
     assigned_at: int | None = None
 
@@ -142,6 +143,8 @@ def predict_ready_times(res_rooms: dict[int, RoomRecord], t: int, model: ReadyMo
     else:
         queue.sort(key=lambda x: (x[0], x[1].room))
     for avail, r in queue:
+        if not hk_free:
+            break
         hk_id = min(hk_free, key=lambda h: max(hk_free[h], avail))
         start = max(hk_free[hk_id], avail)
         d = model.predict(r.room_type, r.nights, bool(r.group), r.full_linen, hk_speed[hk_id], int(start))
@@ -237,6 +240,20 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
 
     def sellable(m: int) -> list[RoomRecord]:
         return [r for r in rooms.values() if r.assigned_to is None and r.ready_known is not None and r.ready_known <= m]
+
+    def held(but: ArrivalRecord | None = None) -> set[int]:
+        # rooms promised to early check-in guests who have not arrived yet
+        return {x.offer_room for x in arrivals if x.early_accepted and x.room is None and x is not but}
+
+    def upgrade_ok(need: int, rank: int) -> bool:
+        # an upgrade must leave enough rooms of each higher type for guests who booked them
+        for lv in range(need + 1, rank + 1):
+            cap = sum(1 for r in rooms.values() if r.assigned_to is None and (r.departure or r.ready_known is not None)
+                      and C.TYPE_RANK[r.room_type] >= lv)
+            dem = sum(1 for x in arrivals if x.room is None and C.TYPE_RANK[x.arrival.room_type] >= lv)
+            if cap <= dem:
+                return False
+        return True
 
     def assign(a: ArrivalRecord, r: RoomRecord, m: int):
         a.room, a.assigned_at = r.room, m
@@ -362,13 +379,19 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
                     continue
                 if m == max(C.DAY_START, ar.eta - 120):
                     pr = predict_ready_times(rooms, m, model, priority=demand_priority(m))
-                    claimed = {x.room for x in arrivals if x.early_accepted}
-                    options = [t for n, t in pr.items() if C.TYPE_RANK[rooms[n].room_type] >= C.TYPE_RANK[ar.room_type]
-                               and n not in claimed]
-                    options += [ar.eta - 1 for r in sellable(m) if C.TYPE_RANK[r.room_type] >= C.TYPE_RANK[ar.room_type]]
-                    best = min(options) if options else None
-                    if best is not None and best <= ar.eta + 15:
-                        a.early_offer, a.offer_ready_at = True, best
+                    claimed = held()
+                    fits = lambda n: C.TYPE_RANK[rooms[n].room_type] >= C.TYPE_RANK[ar.room_type] and n not in claimed
+                    options = [(t, n) for n, t in pr.items() if fits(n)]
+                    options += [(ar.eta - 1, r.room) for r in sellable(m) if fits(r.room)]
+                    best, best_room = min(options) if options else (None, None)
+                    # never sell a room that a guest promised earlier (e.g. a tour group) will need
+                    by = ar.eta + 15
+                    due = sum(1 for x in arrivals if x.room is None and x is not a and not x.early_accepted
+                              and x.promise <= by)
+                    spare = sum(1 for n, t in pr.items() if n not in claimed and t <= by)
+                    spare += sum(1 for r in sellable(m) if r.room not in claimed)
+                    if best is not None and best <= by and spare > due:
+                        a.early_offer, a.offer_ready_at, a.offer_room = True, best, best_room
                         events.append(Event(m, "EARLY_CHECKIN_OFFER", None, "roomready", {
                             "guest": ar.guest, "ready_by": C.fmt_time(max(best, ar.eta)), "fee": C.EARLY_CHECKIN_FEE}))
                         if rng.random() < C.EARLY_CHECKIN_ACCEPT:
@@ -387,11 +410,13 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
                     if g and g not in done_groups and g not in group_floors:
                         done_groups.add(g)
                         members = [x for x in waiting if x.arrival.group == g]
-                        cands = [Candidate(r.room, r.floor, r.room_type, m) for r in free]
+                        hold = held()
+                        cands = [Candidate(r.room, r.floor, r.room_type, m) for r in free if r.room not in hold]
                         plan = allocate_group([x.arrival.room_type for x in members], cands, m)
                         floors = []
                         for x, slot in zip(members, plan):
-                            if slot.room is not None:
+                            if slot.room is not None and upgrade_ok(C.TYPE_RANK[x.arrival.room_type],
+                                                                    C.TYPE_RANK[slot.room_type]):
                                 assign(x, rooms[slot.room], m)
                                 floors.append(slot.floor)
                         group_floors[g] = floors or [1]
@@ -400,7 +425,10 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
                 if a.room is not None or not free:
                     continue
                 need = C.TYPE_RANK[a.arrival.room_type]
-                cands = [r for r in free if C.TYPE_RANK[r.room_type] >= need]
+                hold = held(but=a)
+                ok = {k: upgrade_ok(need, k) for k in range(need, len(C.ROOM_TYPES))}
+                cands = [r for r in free if C.TYPE_RANK[r.room_type] >= need and ok[C.TYPE_RANK[r.room_type]]
+                         and r.room not in hold]
                 if not cands:
                     continue
                 if after and a.arrival.group:
@@ -411,7 +439,8 @@ def run(scn: Scenario, model: ReadyModel, mode: str = "after", adapter_name: str
                     cands.sort(key=lambda r: (C.TYPE_RANK[r.room_type] - need, r.room))
                 else:
                     cands.sort(key=lambda r: (r.room_type != a.arrival.room_type, r.room))
-                r = cands[0]
+                mine = [r for r in cands if r.room == a.offer_room]
+                r = mine[0] if mine else cands[0]
                 assign(a, r, m)
                 free.remove(r)
 

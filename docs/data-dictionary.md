@@ -96,3 +96,15 @@ days_in_waiting_list, total_of_special_requests, adr`.
 
 The model uses `forecast.FEATURES`. `deposit_type` is deliberately left out because of a dataset quirk
 ("Non Refund" bookings cancel about 99% of the time).
+
+## Review scan: `data/review_scan.csv` and `data/review_search_log.csv`
+
+Real hotel reviews, scanned by hand on 20 Dec 2026 (see [review-scan.md](review-scan.md)).
+
+`review_scan.csv`, one row per logged review: `hotel, site, month` (YYYY-MM, approximate), `stars`,
+`complaint` (one of `evidence.COMPLAINTS`), `quote` (short, reviewer names left out),
+`sample` (`Newest` = read unfiltered, `Search` = found by keyword).
+
+`review_search_log.csv`, one row per hotel: `hotel, google_reviews`, results for each keyword
+(`checkin_results, group_results, wait_results, ready_results, lobby_results`), `relevant_hits, note`.
+Google showed at most 5 results per search without sign-in, so the counts are lower bounds.

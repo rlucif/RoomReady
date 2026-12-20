@@ -11,7 +11,7 @@ WhatsApp. RoomReady sits on top of the hotel's existing booking system (PMS) and
 - It predicts when each room will be ready.
 - It plans which rooms go to which group.
 - It tags guest messages in English, Hindi, Hinglish, Thai and Vietnamese, then routes them with time limits.
-- It sells early check-in when a room is predicted to be ready.
+- It sells early check-in when a room is predicted to be ready and no tour group promised earlier needs it.
 
 ## Run it
 
@@ -56,6 +56,8 @@ Setup problems are covered in the [runbook](docs/runbook.md), and changes are li
    changed. Point to the "average over 10 days" table so nobody thinks it was one lucky day.
 6. *(Optional)* **Arrival forecast (real data).** This uses 1.19 lakh real bookings. Group blocks cancel
    61% of the time, so the hotel should staff for expected arrivals and reconfirm group blocks.
+7. *(Optional)* **Guest evidence (real reviews).** 17 check-in complaints at 6 of 11 Bodh Gaya hotels,
+   each matched to the RoomReady feature that answers it.
 
 ## What is real and what is simulated
 
@@ -64,11 +66,14 @@ Setup problems are covered in the [runbook](docs/runbook.md), and changes are li
 | Hotel day (rooms, checkouts, arrivals, clean times, faults, messages) | **Simulated.** Assumptions are in `roomready/config.py` |
 | Clean-time model training history | **Simulated** (60 days). No public dataset records hotel cleaning times |
 | Arrival / no-show forecast | **Real public data:** Hotel Booking Demand (Antonio, Almeida & Nunes, 2019, *Data in Brief*, CC BY 4.0), two hotels in Portugal, 2015-17 |
+| Guest evidence | **Real reviews** of 11 Bodh Gaya hotels, scanned by hand on 20 Dec 2026 ([review scan](docs/review-scan.md)) |
 | PMS adapters | **Illustrative formats**, not the vendors' real API schemas (we have no OPERA or eZee access) |
 
 Each simulated input, its reasoning and public sources are in [docs/assumptions.md](docs/assumptions.md).
 The [sensitivity test](docs/sensitivity.md) re-runs the 10 days with kinder and harsher assumptions
-(`python scripts/sensitivity.py`, about 20 s): RoomReady lowers the wait in all 12 scenarios.
+(`python scripts/sensitivity.py`, about 20 s): RoomReady lowers the wait in 11 of 12 scenarios, and in the
+12th neither process has any real wait. The [stress test](docs/stress-test.md) (`python scripts/stress_test.py`)
+checks 200 simulated days, extreme settings and malformed PMS input.
 
 ## Optional: use a local language model for tagging
 
@@ -83,11 +88,13 @@ If the model can't be reached, the tagger falls back to the rules automatically.
 ## Files
 
 ```
-app.py                     Streamlit screens (7 tabs)
+app.py                     Streamlit screens (8 tabs)
 roomready/                 Code: one module per job (see docs/modules.md)
 data/hotel_bookings.csv.gz Real dataset (trimmed columns)
+data/review_scan.csv       Real hotel reviews scanned by hand (and review_search_log.csv)
 run_windows.bat, run.sh    One-click start (run_mac.sh is kept and calls run.sh)
 scripts/sensitivity.py     Re-runs the simulation under other assumptions (writes docs/sensitivity.md)
+scripts/stress_test.py     200 days, extreme settings and bad PMS input (see docs/stress-test.md)
 scripts/venv_check.py      Used by the run scripts: is .venv from this folder, and complete?
 tests/                     Code tests + documentation checks
 ARCHITECTURE.md            One-page architecture overview

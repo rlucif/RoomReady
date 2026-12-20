@@ -62,21 +62,21 @@ def test_adapters_round_trip(name):
 
 
 def test_event_log_query(tmp_path):
-    log = integration.EventLog(tmp_path / "log.sqlite")
-    log.extend([integration.Event(m, "X", 101) for m in (400, 500, 600)])
-    assert log.count() == 3
-    assert [e.minute for e in log.events(until=500)] == [400, 500]
+    with integration.EventLog(tmp_path / "log.sqlite") as log:
+        log.extend([integration.Event(m, "X", 101) for m in (400, 500, 600)])
+        assert log.count() == 3
+        assert [e.minute for e in log.events(until=500)] == [400, 500]
 
 
 def test_event_log_is_idempotent_and_streams_are_isolated(tmp_path):
-    base = integration.EventLog(tmp_path / "log.sqlite", "day1")
-    evs = [integration.Event(400, "CHECKED_OUT", 101), integration.Event(410, "HK_ASSIGNED", 101)]
-    assert base.extend(evs) == 2
-    assert base.extend(evs) == 0  # retry ignored
-    other = base.for_stream("day2")
-    other.append(integration.Event(400, "CHECKED_OUT", 202))
-    other.clear()
-    assert base.count() == 2 and other.count() == 0  # days isolated
+    with integration.EventLog(tmp_path / "log.sqlite", "day1") as base:
+        evs = [integration.Event(400, "CHECKED_OUT", 101), integration.Event(410, "HK_ASSIGNED", 101)]
+        assert base.extend(evs) == 2
+        assert base.extend(evs) == 0  # retry ignored
+        other = base.for_stream("day2")
+        other.append(integration.Event(400, "CHECKED_OUT", 202))
+        other.clear()
+        assert base.count() == 2 and other.count() == 0  # days isolated
 
 
 def test_malformed_pms_message_becomes_ingest_error():
@@ -87,9 +87,9 @@ def test_malformed_pms_message_becomes_ingest_error():
 
 def test_board_and_kpis_rebuilt_from_log_match_simulator(day):
     _, _, after = day
-    log = integration.EventLog(":memory:", "check")
-    log.extend(after.events)
-    evs = log.events()
+    with integration.EventLog(":memory:", "check") as log:
+        log.extend(after.events)
+        evs = log.events()
     for t in range(C.DAY_START, C.DAY_END + 1, 15):
         b = projections.board(evs, t)
         assert all(b[n] == simulation.room_status(r, t) for n, r in after.rooms.items())

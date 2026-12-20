@@ -96,7 +96,7 @@ def _contains(text: str, kw: str) -> bool:
 
 def extract_room(text: str) -> int | None:
     # room 101-430, not a quantity or time
-    m = re.search(r"(?<![\d:.])([1-4](?:0[1-9]|[12]\d|30))(?![\d:.])(?!\s*(?:min|mins|minutes|people|pax|log|rs|₹))",
+    m = re.search(r"(?<![\d:.])([1-4](?:0[1-9]|[12]\d|30))(?![\d:]|\.\d)(?!\s*(?:min|mins|minutes|people|pax|log|rs|₹))",
                   text, re.I)
     return int(m.group(1)) if m else None
 

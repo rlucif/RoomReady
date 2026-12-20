@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="874" viewBox="0 0 1600 874" font-family="Segoe UI, Inter, Arial, sans-serif"><rect width="1600" height="874" fill="#fff"/>
-<text x="40" y="64" font-size="38" font-weight="600" text-anchor="start" fill="#1f2933">RoomReady cuts the wait in 12 of 12 scenarios</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="874" viewBox="0 0 1600 874" font-family="Segoe UI, Inter, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><rect width="1600" height="874" fill="#fff"/>
+<text x="40" y="64" font-size="38" font-weight="600" text-anchor="start" fill="#1f2933">RoomReady cuts the wait in 11 of 12 scenarios, equal in 1</text>
 <text x="40" y="102" font-size="20" font-weight="normal" text-anchor="start" fill="#52606d">Same 10 simulated days per scenario, one assumption changed at a time. All numbers simulated.</text>
 <circle cx="48" cy="138" r="9" fill="#9aa5b1"/>
 <text x="64" y="145" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Today: manual WhatsApp process</text>
@@ -17,146 +17,146 @@
 <text x="1030" y="174" font-size="19" font-weight="600" text-anchor="start" fill="#1f2933">Bus group fully roomed (min after arrival)</text>
 <line x1="1030" y1="190" x2="1030" y2="814" stroke="#e4e7eb"/>
 <text x="1030" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">0</text>
-<line x1="1152" y1="190" x2="1152" y2="814" stroke="#e4e7eb"/>
-<text x="1152" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">30</text>
-<line x1="1275" y1="190" x2="1275" y2="814" stroke="#e4e7eb"/>
-<text x="1275" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">60</text>
-<line x1="1397" y1="190" x2="1397" y2="814" stroke="#e4e7eb"/>
-<text x="1397" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">90</text>
-<line x1="1519" y1="190" x2="1519" y2="814" stroke="#e4e7eb"/>
-<text x="1519" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">120</text>
+<line x1="1136" y1="190" x2="1136" y2="814" stroke="#e4e7eb"/>
+<text x="1136" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">30</text>
+<line x1="1242" y1="190" x2="1242" y2="814" stroke="#e4e7eb"/>
+<text x="1242" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">60</text>
+<line x1="1348" y1="190" x2="1348" y2="814" stroke="#e4e7eb"/>
+<text x="1348" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">90</text>
+<line x1="1454" y1="190" x2="1454" y2="814" stroke="#e4e7eb"/>
+<text x="1454" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">120</text>
+<line x1="1560" y1="190" x2="1560" y2="814" stroke="#e4e7eb"/>
+<text x="1560" y="840" font-size="16" font-weight="normal" text-anchor="middle" fill="#52606d">150</text>
 <rect x="20" y="190" width="1560" height="52" fill="#f3f6f9"/>
 <text x="40" y="222" font-size="19" font-weight="600" text-anchor="start" fill="#1f2933">Base case</text>
-<line x1="474" y1="216" x2="619" y2="216" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="619" cy="216" r="10" fill="#9aa5b1"/>
-<circle cx="474" cy="216" r="10" fill="#2f6fb8"/>
-<text x="635" y="222" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">15</text>
-<text x="458" y="222" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">3</text>
-<line x1="1102" y1="216" x2="1310" y2="216" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1310" cy="216" r="10" fill="#9aa5b1"/>
-<circle cx="1102" cy="216" r="10" fill="#2f6fb8"/>
-<text x="1326" y="222" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">69</text>
-<text x="1086" y="222" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">18</text>
+<line x1="464" y1="216" x2="587" y2="216" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="587" cy="216" r="10" fill="#9aa5b1"/>
+<circle cx="464" cy="216" r="10" fill="#2f6fb8"/>
+<text x="603" y="222" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">12</text>
+<text x="448" y="222" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">2</text>
+<line x1="1122" y1="216" x2="1274" y2="216" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1274" cy="216" r="10" fill="#9aa5b1"/>
+<circle cx="1122" cy="216" r="10" fill="#2f6fb8"/>
+<text x="1290" y="222" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">69</text>
+<text x="1106" y="222" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">26</text>
 <line x1="40" y1="242" x2="1560" y2="242" stroke="#cbd2d9"/>
 <text x="40" y="274" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Manual process a bit better</text>
-<line x1="474" y1="268" x2="553" y2="268" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="553" cy="268" r="10" fill="#9aa5b1"/>
-<circle cx="474" cy="268" r="10" fill="#2f6fb8"/>
-<text x="569" y="274" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">10</text>
-<text x="458" y="274" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">3</text>
-<line x1="1102" y1="268" x2="1249" y2="268" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1249" cy="268" r="10" fill="#9aa5b1"/>
-<circle cx="1102" cy="268" r="10" fill="#2f6fb8"/>
-<text x="1265" y="274" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">54</text>
-<text x="1086" y="274" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">18</text>
+<line x1="464" y1="268" x2="529" y2="268" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="529" cy="268" r="10" fill="#9aa5b1"/>
+<circle cx="464" cy="268" r="10" fill="#2f6fb8"/>
+<text x="545" y="274" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">8</text>
+<text x="448" y="274" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">2</text>
+<line x1="1122" y1="268" x2="1220" y2="268" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1220" cy="268" r="10" fill="#9aa5b1"/>
+<circle cx="1122" cy="268" r="10" fill="#2f6fb8"/>
+<text x="1236" y="274" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">54</text>
+<text x="1106" y="274" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">26</text>
 <text x="40" y="326" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Manual process twice as good</text>
-<line x1="474" y1="320" x2="509" y2="320" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="509" cy="320" r="10" fill="#9aa5b1"/>
-<circle cx="474" cy="320" r="10" fill="#2f6fb8"/>
-<text x="525" y="326" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">6</text>
-<line x1="1102" y1="320" x2="1167" y2="320" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1167" cy="320" r="10" fill="#9aa5b1"/>
-<circle cx="1102" cy="320" r="10" fill="#2f6fb8"/>
-<text x="1183" y="326" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">34</text>
-<text x="1086" y="326" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">18</text>
+<line x1="464" y1="320" x2="485" y2="320" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="485" cy="320" r="10" fill="#9aa5b1"/>
+<circle cx="464" cy="320" r="10" fill="#2f6fb8"/>
+<text x="501" y="326" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">4</text>
+<line x1="1122" y1="320" x2="1153" y2="320" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1153" cy="320" r="10" fill="#9aa5b1"/>
+<circle cx="1122" cy="320" r="10" fill="#2f6fb8"/>
+<text x="1169" y="326" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">35</text>
 <text x="40" y="378" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Manual process very good</text>
-<line x1="474" y1="372" x2="501" y2="372" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="501" cy="372" r="10" fill="#9aa5b1"/>
-<circle cx="474" cy="372" r="10" fill="#2f6fb8"/>
-<text x="517" y="378" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">5</text>
-<line x1="1102" y1="372" x2="1159" y2="372" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1159" cy="372" r="10" fill="#9aa5b1"/>
-<circle cx="1102" cy="372" r="10" fill="#2f6fb8"/>
-<text x="1175" y="378" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">32</text>
-<text x="1086" y="378" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">18</text>
+<line x1="464" y1="372" x2="476" y2="372" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="476" cy="372" r="10" fill="#9aa5b1"/>
+<circle cx="464" cy="372" r="10" fill="#2f6fb8"/>
+<text x="492" y="378" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">3</text>
+<line x1="1122" y1="372" x2="1142" y2="372" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1142" cy="372" r="10" fill="#9aa5b1"/>
+<circle cx="1122" cy="372" r="10" fill="#2f6fb8"/>
+<text x="1158" y="378" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">32</text>
 <text x="40" y="430" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Manual process worse</text>
-<line x1="474" y1="424" x2="752" y2="424" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="752" cy="424" r="10" fill="#9aa5b1"/>
-<circle cx="474" cy="424" r="10" fill="#2f6fb8"/>
-<text x="768" y="430" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">27</text>
-<text x="458" y="430" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">3</text>
-<line x1="1102" y1="424" x2="1426" y2="424" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1426" cy="424" r="10" fill="#9aa5b1"/>
-<circle cx="1102" cy="424" r="10" fill="#2f6fb8"/>
-<text x="1442" y="430" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">97</text>
-<text x="1086" y="430" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">18</text>
+<line x1="464" y1="424" x2="696" y2="424" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="696" cy="424" r="10" fill="#9aa5b1"/>
+<circle cx="464" cy="424" r="10" fill="#2f6fb8"/>
+<text x="712" y="430" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">22</text>
+<text x="448" y="430" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">2</text>
+<line x1="1122" y1="424" x2="1374" y2="424" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1374" cy="424" r="10" fill="#9aa5b1"/>
+<circle cx="1122" cy="424" r="10" fill="#2f6fb8"/>
+<text x="1390" y="430" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">98</text>
+<text x="1106" y="430" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">26</text>
 <line x1="40" y1="450" x2="1560" y2="450" stroke="#cbd2d9"/>
 <text x="40" y="482" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">4 housekeepers</text>
-<line x1="652" y1="476" x2="892" y2="476" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="892" cy="476" r="10" fill="#9aa5b1"/>
-<circle cx="652" cy="476" r="10" fill="#2f6fb8"/>
-<text x="908" y="482" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">38</text>
-<text x="636" y="482" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">18</text>
-<line x1="1322" y1="476" x2="1538" y2="476" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1538" cy="476" r="10" fill="#9aa5b1"/>
-<circle cx="1322" cy="476" r="10" fill="#2f6fb8"/>
-<text x="1554" y="482" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">125</text>
-<text x="1306" y="482" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">72</text>
+<line x1="610" y1="476" x2="859" y2="476" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="859" cy="476" r="10" fill="#9aa5b1"/>
+<circle cx="610" cy="476" r="10" fill="#2f6fb8"/>
+<text x="875" y="482" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">36</text>
+<text x="594" y="482" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">14</text>
+<line x1="1317" y1="476" x2="1488" y2="476" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1488" cy="476" r="10" fill="#9aa5b1"/>
+<circle cx="1317" cy="476" r="10" fill="#2f6fb8"/>
+<text x="1504" y="482" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">130</text>
+<text x="1301" y="482" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">81</text>
 <text x="40" y="534" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">6 housekeepers</text>
-<line x1="456" y1="528" x2="514" y2="528" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="514" cy="528" r="10" fill="#9aa5b1"/>
-<circle cx="456" cy="528" r="10" fill="#2f6fb8"/>
-<text x="530" y="534" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">6</text>
-<text x="440" y="534" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">1</text>
-<line x1="1033" y1="528" x2="1191" y2="528" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1191" cy="528" r="10" fill="#9aa5b1"/>
-<circle cx="1033" cy="528" r="10" fill="#2f6fb8"/>
-<text x="1207" y="534" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">40</text>
-<text x="1017" y="534" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">1</text>
+<line x1="442" y1="528" x2="489" y2="528" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="489" cy="528" r="10" fill="#9aa5b1"/>
+<circle cx="442" cy="528" r="10" fill="#2f6fb8"/>
+<text x="505" y="534" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">4</text>
+<text x="426" y="534" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">0</text>
+<line x1="1038" y1="528" x2="1170" y2="528" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1170" cy="528" r="10" fill="#9aa5b1"/>
+<circle cx="1038" cy="528" r="10" fill="#2f6fb8"/>
+<text x="1186" y="534" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">40</text>
+<text x="1022" y="534" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">2</text>
 <line x1="40" y1="554" x2="1560" y2="554" stroke="#cbd2d9"/>
 <text x="40" y="586" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Cleaning 20% slower</text>
-<line x1="578" y1="580" x2="759" y2="580" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="759" cy="580" r="10" fill="#9aa5b1"/>
-<circle cx="578" cy="580" r="10" fill="#2f6fb8"/>
-<text x="775" y="586" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">27</text>
-<text x="562" y="586" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">12</text>
-<line x1="1254" y1="580" x2="1449" y2="580" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1449" cy="580" r="10" fill="#9aa5b1"/>
-<circle cx="1254" cy="580" r="10" fill="#2f6fb8"/>
-<text x="1465" y="586" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">103</text>
-<text x="1238" y="586" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">55</text>
+<line x1="545" y1="580" x2="726" y2="580" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="726" cy="580" r="10" fill="#9aa5b1"/>
+<circle cx="545" cy="580" r="10" fill="#2f6fb8"/>
+<text x="742" y="586" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">24</text>
+<text x="529" y="586" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">9</text>
+<line x1="1263" y1="580" x2="1393" y2="580" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1393" cy="580" r="10" fill="#9aa5b1"/>
+<circle cx="1263" cy="580" r="10" fill="#2f6fb8"/>
+<text x="1409" y="586" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">103</text>
+<text x="1247" y="586" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">66</text>
 <text x="40" y="638" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Cleaning 15% faster</text>
-<line x1="457" y1="632" x2="531" y2="632" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="531" cy="632" r="10" fill="#9aa5b1"/>
-<circle cx="457" cy="632" r="10" fill="#2f6fb8"/>
-<text x="547" y="638" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">8</text>
-<text x="441" y="638" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">1</text>
-<line x1="1038" y1="632" x2="1203" y2="632" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1203" cy="632" r="10" fill="#9aa5b1"/>
-<circle cx="1038" cy="632" r="10" fill="#2f6fb8"/>
-<text x="1219" y="638" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">42</text>
-<text x="1022" y="638" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">2</text>
+<line x1="443" y1="632" x2="507" y2="632" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="507" cy="632" r="10" fill="#9aa5b1"/>
+<circle cx="443" cy="632" r="10" fill="#2f6fb8"/>
+<text x="523" y="638" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">6</text>
+<text x="427" y="638" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">0</text>
+<line x1="1046" y1="632" x2="1180" y2="632" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1180" cy="632" r="10" fill="#9aa5b1"/>
+<circle cx="1046" cy="632" r="10" fill="#2f6fb8"/>
+<text x="1196" y="638" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">42</text>
+<text x="1030" y="638" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">5</text>
 <line x1="40" y1="658" x2="1560" y2="658" stroke="#cbd2d9"/>
 <text x="40" y="690" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Buses 30 min earlier</text>
-<line x1="519" y1="684" x2="714" y2="684" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="714" cy="684" r="10" fill="#9aa5b1"/>
-<circle cx="519" cy="684" r="10" fill="#2f6fb8"/>
-<text x="730" y="690" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">23</text>
-<text x="503" y="690" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">7</text>
-<line x1="1195" y1="684" x2="1408" y2="684" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1408" cy="684" r="10" fill="#9aa5b1"/>
-<circle cx="1195" cy="684" r="10" fill="#2f6fb8"/>
-<text x="1424" y="690" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">93</text>
-<text x="1179" y="690" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">40</text>
+<line x1="514" y1="684" x2="683" y2="684" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="683" cy="684" r="10" fill="#9aa5b1"/>
+<circle cx="514" cy="684" r="10" fill="#2f6fb8"/>
+<text x="699" y="690" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">21</text>
+<text x="498" y="690" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">6</text>
+<line x1="1205" y1="684" x2="1358" y2="684" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1358" cy="684" r="10" fill="#9aa5b1"/>
+<circle cx="1205" cy="684" r="10" fill="#2f6fb8"/>
+<text x="1374" y="690" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">93</text>
+<text x="1189" y="690" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">50</text>
 <text x="40" y="742" font-size="19" font-weight="normal" text-anchor="start" fill="#1f2933">Buses 30 min later</text>
-<line x1="457" y1="736" x2="537" y2="736" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="537" cy="736" r="10" fill="#9aa5b1"/>
-<circle cx="457" cy="736" r="10" fill="#2f6fb8"/>
-<text x="553" y="742" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">8</text>
-<text x="441" y="742" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">1</text>
-<line x1="1035" y1="736" x2="1205" y2="736" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="1205" cy="736" r="10" fill="#9aa5b1"/>
-<circle cx="1035" cy="736" r="10" fill="#2f6fb8"/>
-<text x="1221" y="742" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">43</text>
-<text x="1019" y="742" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">1</text>
+<line x1="442" y1="736" x2="506" y2="736" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="506" cy="736" r="10" fill="#9aa5b1"/>
+<circle cx="442" cy="736" r="10" fill="#2f6fb8"/>
+<text x="522" y="742" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">6</text>
+<text x="426" y="742" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">0</text>
+<line x1="1043" y1="736" x2="1182" y2="736" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="1182" cy="736" r="10" fill="#9aa5b1"/>
+<circle cx="1043" cy="736" r="10" fill="#2f6fb8"/>
+<text x="1198" y="742" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">43</text>
+<text x="1027" y="742" font-size="16" font-weight="600" text-anchor="end" fill="#2f6fb8">4</text>
 <line x1="40" y1="762" x2="1560" y2="762" stroke="#cbd2d9"/>
 <text x="40" y="794" font-size="19" font-weight="600" text-anchor="start" fill="#1f2933">Least favourable to RoomReady</text>
-<line x1="456" y1="788" x2="476" y2="788" stroke="#cbd2d9" stroke-width="6"/>
-<circle cx="476" cy="788" r="10" fill="#9aa5b1"/>
-<circle cx="456" cy="788" r="10" fill="#2f6fb8"/>
-<text x="492" y="794" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">3</text>
+<line x1="440" y1="788" x2="440" y2="788" stroke="#cbd2d9" stroke-width="6"/>
+<circle cx="440" cy="788" r="10" fill="#9aa5b1"/>
+<circle cx="440" cy="788" r="10" fill="#2f6fb8"/>
+<text x="456" y="794" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">0</text>
 <line x1="1030" y1="788" x2="1031" y2="788" stroke="#cbd2d9" stroke-width="6"/>
 <circle cx="1031" cy="788" r="10" fill="#9aa5b1"/>
 <circle cx="1030" cy="788" r="10" fill="#2f6fb8"/>
 <text x="1047" y="794" font-size="16" font-weight="normal" text-anchor="start" fill="#52606d">0</text>
-</svg>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo0ZWYwM2EyNS02NGMzLTRlMzQtOGJhMC1hNmIzMDU2ZmU2MzcAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaJYM08OcUGJajBvk1MHnbdQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4ZmM0ZTc2OS02MGM0LTRhNWEtYWRhNS1jYTEyYWRiMzFjNDlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoLkfvIn4uPiy3kRNQ1sHPAQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggHQe2zURL0L79FTZ7glm/IoqbMpqISWYlU+h0q9fO2gCkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaCAfLKEBkdOh2J4InVBtfw0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIPvvLcINpOWnRYaS7BKGVTd4hmZkROR2t8Wu6pQlDj1MZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTOyZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjRlZjAzYTI1LTY0YzMtNGUzNC04YmEwLWE2YjMwNTZmZTYzNy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmJhZThmZDdjLTU4ZGMtNDM5ZS04OGU5LTk4ZjIzMTU0MDMyOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAdB7bNREvQvv0VNnuCWb8iipsymohJZiVT6HSr187aAKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/mZl1AoaSP1z2B/yJqG8IuidbVcoNKKGRGeL8NDYf3miY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguQU4NfxUfq/XZ66BD9afGUqICDtRZCAydkDZgLjvBJF0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJk4y4gpuSJwTRf4FQROQrHq5rPCWwHSXd0TRjFy/9I0IO2PxhglajKoKuYhxVZkvlR/FhbrabKvT/xaeDkbvlA=</c2pa:manifest></metadata></svg>

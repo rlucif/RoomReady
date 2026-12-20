@@ -10,6 +10,7 @@ import time
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
+from . import config as C
 from .config import fmt_time
 
 PMS_EVENT_TYPES = {"CHECKED_OUT", "CHECKED_IN"}
@@ -40,6 +41,20 @@ class Event:
         return hashlib.sha1(raw.encode()).hexdigest()[:16]
 
 
+def _minute(hh: str, mm: str) -> int:
+    h, m = int(hh), int(mm)
+    if not (0 <= h <= 24 and 0 <= m < 60 and h * 60 + m <= 24 * 60):  # 24:00 = end of the business day
+        raise ValueError(f"impossible time {hh}:{mm}")
+    return h * 60 + m
+
+
+def _room(x) -> int:
+    n = int(x)
+    if n // 100 not in C.FLOORS or not 1 <= n % 100 <= C.ROOMS_PER_FLOOR:
+        raise ValueError(f"unknown room {x}")
+    return n
+
+
 class PMSAdapter:
     name = "base"
 
@@ -67,7 +82,7 @@ class OperaStyleAdapter(PMSAdapter):
         res = native["reservation"]
         t = native["eventTime"][11:16]
         status = {v: k for k, v in self._status.items()}[res["reservationStatus"]]
-        return Event(int(t[:2]) * 60 + int(t[3:]), status, int(res["roomId"]), "pms:opera",
+        return Event(_minute(t[:2], t[3:]), status, _room(res["roomId"]), "pms:opera",
                      {"guest": res.get("guestName", "")})
 
 
@@ -83,7 +98,7 @@ class EzeeStyleAdapter(PMSAdapter):
     def from_native(self, native):
         status = {v: k for k, v in self._codes.items()}[native["Action"]]
         h, m = native["Time"].split(":")
-        return Event(int(h) * 60 + int(m), status, int(native["RoomNo"]), "pms:ezee",
+        return Event(_minute(h, m), status, _room(native["RoomNo"]), "pms:ezee",
                      {"guest": native.get("GuestName", "")})
 
 
@@ -99,7 +114,7 @@ class IDSStyleAdapter(PMSAdapter):
         code, room, t, guest = native["line"].split(",", 3)
         status = {v: k for k, v in self._codes.items()}[code]
         h, m = t.split(":")
-        return Event(int(h) * 60 + int(m), status, int(room), "pms:idsnext", {"guest": guest})
+        return Event(_minute(h, m), status, _room(room), "pms:idsnext", {"guest": guest})
 
 
 ADAPTERS = {a.name: a for a in (OperaStyleAdapter(), EzeeStyleAdapter(), IDSStyleAdapter())}
@@ -125,7 +140,17 @@ class EventLog:
         self.conn.execute("CREATE INDEX IF NOT EXISTS ix_stream_minute ON events(stream, minute)")
         self.conn.commit()
 
+    def close(self):
+        self.conn.close()
+
+    def __enter__(self) -> "EventLog":
+        return self
+
+    def __exit__(self, *exc):
+        self.close()
+
     def for_stream(self, stream: str) -> "EventLog":
+        # shares the connection: close only the original log
         other = object.__new__(EventLog)
         other.__dict__.update(self.__dict__)
         other.stream = stream
@@ -192,7 +217,7 @@ def safe_ingest(native: dict, adapter: PMSAdapter, minute: int) -> Event:
         return adapter.from_native(native)
     except Exception as exc:  # noqa: BLE001
         return Event(minute, "INGEST_ERROR", None, f"adapter:{adapter.name}",
-                     {"error": f"{type(exc).__name__}: {exc}", "raw": json.dumps(native, ensure_ascii=False)[:500]})
+                     {"error": f"{type(exc).__name__}: {exc}", "raw": json.dumps(native, ensure_ascii=False, default=str)[:500]})
 
 
 def event_dict(ev: Event) -> dict:

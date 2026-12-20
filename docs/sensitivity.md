@@ -4,22 +4,22 @@ The hotel-operations numbers in `roomready/config.py` are simulated, not measure
 
 | Scenario | What changes | Avg wait, min (before → after) | Bus group fully roomed, min | Requests in SLA, % |
 |---|---|---|---|---|
-| Base case | Values in config.py | 15.2 → 2.9 | 69 → 18 | 50 → 78 |
-| Manual process a bit better | Hand-offs 25% faster, 8% of requests lost, floor check every 45 min | 9.6 → 2.9 | 54 → 18 | 56 → 78 |
-| Manual process twice as good | Hand-offs twice as fast, 6% lost, floor check every 30 min | 5.9 → 2.9 | 34 → 18 | 64 → 78 |
-| Manual process very good | Hand-offs 4x faster, 3% lost, floor check every 20 min | 5.2 → 2.9 | 32 → 18 | 72 → 78 |
-| Manual process worse | Hand-offs 50% slower, 18% lost, floor check every 90 min | 26.5 → 2.9 | 97 → 18 | 42 → 78 |
-| 4 housekeepers | One housekeeper fewer | 38.4 → 18.0 | 125 → 72 | 46 → 76 |
-| 6 housekeepers | One housekeeper more | 6.3 → 1.4 | 40 → 1 | 48 → 78 |
-| Cleaning 20% slower | Every room takes 20% longer | 27.0 → 11.7 | 103 → 55 | 50 → 77 |
-| Cleaning 15% faster | Every room takes 15% less | 7.8 → 1.5 | 42 → 2 | 50 → 78 |
-| Buses 30 min earlier | Both tour buses arrive 30 min earlier | 23.3 → 6.7 | 93 → 40 | 50 → 78 |
-| Buses 30 min later | Both tour buses arrive 30 min later | 8.3 → 1.4 | 43 → 1 | 50 → 77 |
-| Least favourable to RoomReady | Manual process twice as good + 6 housekeepers + cleaning 15% faster + buses 30 min later | 3.0 → 1.4 | 0 → 0 | 66 → 78 |
+| Base case | Values in config.py | 12.5 → 2.1 | 69 → 26 | 50 → 78 |
+| Manual process a bit better | Hand-offs 25% faster, 8% of requests lost, floor check every 45 min | 7.5 → 2.1 | 54 → 26 | 56 → 78 |
+| Manual process twice as good | Hand-offs twice as fast, 6% lost, floor check every 30 min | 3.9 → 2.1 | 35 → 26 | 64 → 78 |
+| Manual process very good | Hand-offs 4x faster, 3% lost, floor check every 20 min | 3.1 → 2.1 | 32 → 26 | 72 → 78 |
+| Manual process worse | Hand-offs 50% slower, 18% lost, floor check every 90 min | 21.8 → 2.1 | 98 → 26 | 42 → 78 |
+| 4 housekeepers | One housekeeper fewer | 35.6 → 14.4 | 130 → 81 | 46 → 77 |
+| 6 housekeepers | One housekeeper more | 4.2 → 0.1 | 40 → 2 | 48 → 78 |
+| Cleaning 20% slower | Every room takes 20% longer | 24.3 → 8.9 | 103 → 66 | 50 → 78 |
+| Cleaning 15% faster | Every room takes 15% less | 5.7 → 0.3 | 42 → 5 | 50 → 78 |
+| Buses 30 min earlier | Both tour buses arrive 30 min earlier | 20.7 → 6.2 | 93 → 50 | 50 → 78 |
+| Buses 30 min later | Both tour buses arrive 30 min later | 5.6 → 0.2 | 43 → 4 | 50 → 77 |
+| Least favourable to RoomReady | Manual process twice as good + 6 housekeepers + cleaning 15% faster + buses 30 min later | 0.0 → 0.0 | 0 → 0 | 66 → 78 |
 
 ## What it shows
 
-- RoomReady lowers the average wait in 12 of 12 scenarios.
-- Base case: wait 15.2 → 2.9 min, bus group fully roomed 69 → 18 min.
-- Least favourable case (manual process twice as good, more staff, faster cleaning, later buses): wait 3.0 → 1.4 min, requests in SLA 66 → 78%.
+- RoomReady lowers the average wait in 11 of 12 scenarios; in 1 neither process has a real wait (both under 0.1 min).
+- Base case: wait 12.5 → 2.1 min, bus group fully roomed 69 → 26 min.
+- Least favourable case (manual process twice as good, more staff, faster cleaning, later buses): wait 0.0 → 0.0 min, requests in SLA 66 → 78%.
 - All numbers are simulated. The pilot's first phase measures the real values at one hotel (see `docs/assumptions.md`).

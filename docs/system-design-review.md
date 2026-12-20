@@ -18,7 +18,7 @@ into a real hotel. The decisions themselves are recorded in the [ADRs](adr/).
 | F4 | Tell housekeepers which room to clean next (the room the next guest needs) | `simulation.demand_priority` |
 | F5 | Plan which rooms go to an arriving tour group | `allocation.allocate_group` |
 | F6 | Tag guest messages (5 languages), route them with an SLA timer, escalate late ones | `tagger.py`, simulator step 4 |
-| F7 | Offer paid early check-in when a room is predicted ready | simulator step 7 |
+| F7 | Offer paid early check-in when a room is predicted ready and not needed by guests promised earlier | simulator step 7 |
 | F8 | Compare KPIs before vs after on the same day | Before vs after tab |
 | F9 | Forecast no-shows from booking history (real data) | `forecast.py` |
 

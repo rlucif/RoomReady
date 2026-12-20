@@ -11,6 +11,8 @@ Start with what you need:
 | Change or extend the code | [Module guide](modules.md) |
 | Know what an event or KPI means | [Data dictionary](data-dictionary.md) |
 | Know which numbers are simulated, and whether the result holds if they are wrong | [Assumptions](assumptions.md) and the [sensitivity test](sensitivity.md) |
+| See guest evidence that check-in problems happen | [Review scan](review-scan.md) |
+| Know what breaks under heavy or odd use, and what was fixed | [Stress test](stress-test.md) |
 | See what changed | [CHANGELOG](../CHANGELOG.md) |
 
 ## How these docs stay current

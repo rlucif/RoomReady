@@ -10,6 +10,7 @@ Each module is small enough to read in 10 minutes. `tests/test_docs.py` fails if
 app.py ─────────────┬─► simulation.py ──► scenario.py, config.py, ready_model.py, tagger.py, allocation.py
    (screens)        ├─► projections.py ─► integration.py (event log)
                     ├─► forecast.py      (real dataset)
+                    ├─► evidence.py      (real hotel reviews)
                     └─► integration.py   (adapters, event log)
 ```
 
@@ -24,7 +25,8 @@ app.py ─────────────┬─► simulation.py ──► 
 | `forecast.py` | No-show model on the real booking dataset; tomorrow's expected arrivals and staffing | The real-data part of the presentation |
 | `integration.py` | PMS adapters, canonical `Event`, SQLite `EventLog` (streams, idempotency, WAL), `safe_ingest` dead letters, `EVENT_TYPES` | Adding a PMS or an event type |
 | `projections.py` | Rebuilds the board and operational KPIs by replaying the log | Proving "the log is the source of truth" |
-| `app.py` | Streamlit screens: 7 tabs, sidebar clock | Changing what is shown |
+| `evidence.py` | Loads the hand-scanned hotel reviews (`data/review_scan.csv`), counts check-in complaints and maps each type to a RoomReady feature | Updating the review scan or the *Guest evidence* tab |
+| `app.py` | Streamlit screens: 8 tabs, sidebar clock | Changing what is shown |
 
 ## How to…
 

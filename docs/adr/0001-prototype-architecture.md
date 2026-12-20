@@ -140,7 +140,7 @@ The language model is optional. The keyword tagger is the default, so the demo n
 | Real data available offline | Hotel Booking Demand, 119,388 bookings, bundled (0.7 MB, gzipped) |
 | No-show model on real data | AUC **0.88** on held-out bookings; group bookings cancel **61%** vs 15% for direct bookings |
 | Clean-time model (simulated history, 2,560 tasks) | Mean error **5.5 min** vs 9.5 min for a simple average |
-| Live room-ready forecast about 1 hour ahead | Mean error **18 min**; **74%** within 15 min (includes unforeseen faults) |
+| Live room-ready forecast about 1 hour ahead | Mean error **18 min**; **73%** within 15 min (includes unforeseen faults) |
 | Message tagger (24 messages, 5 languages) | Department **100%**, urgency **96%** correct |
 | Simulation speed | Under 0.3 s per simulated day; the app responds instantly |
 | Automated tests | All pass (`python -m pytest -q`); see [CHANGELOG](../../CHANGELOG.md) for the current count |
@@ -149,18 +149,20 @@ The language model is optional. The keyword tagger is the default, so the demo n
 
 | KPI | Manual today | With RoomReady |
 |---|---|---|
-| Average check-in wait beyond promise | 15.2 min | **2.9 min** |
-| Minutes until the whole bus group is roomed | 69 min | **18 min** |
-| Guests roomed within 10 min of promise | 73% | **93%** |
+| Average check-in wait beyond promise | 12.5 min | **2.1 min** |
+| Minutes until the whole bus group is roomed | 69 min | **26 min** |
+| Guests roomed within 10 min of promise | 74% | **92%** |
 | Departure rooms sellable by 14:00 (of 45) | 33 | **41** |
 | Checkout-to-sellable turnaround | 183 min | **135 min** |
 | Out-of-order room-hours per day | 4.6 | **2.4** |
 | Guest requests closed within SLA | 50% | **78%** |
-| Early check-in revenue per day | ₹0 | **₹1,700** |
+| Early check-in revenue per day | ₹0 | **₹1,600** |
 
 These numbers come from a simulation with stated assumptions (`roomready/config.py`). They show that the
 mechanism works. They are not a forecast for any real hotel. A pilot would replace the assumptions with
-the hotel's own baseline measurements.
+the hotel's own baseline measurements. Updated 20 Dec 2026 after the [stress test](../stress-test.md) fixed
+an overbooking bug and stopped upgrades from taking rooms that later guests booked, and again after early
+check-in stopped selling rooms that a tour group needs.
 
 ## Consequences
 

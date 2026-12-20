@@ -10,7 +10,7 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from roomready import allocation, forecast, integration, projections, ready_model, scenario, simulation, tagger
+from roomready import allocation, evidence, forecast, integration, projections, ready_model, scenario, simulation, tagger
 from roomready import config as C
 from roomready.config import fmt_time
 from roomready.simulation import STATUS_COLORS, STATUS_ORDER, room_status
@@ -45,6 +45,11 @@ def get_ready_model():
 def get_cancel_model():
     df = forecast.load()
     return df, forecast.train(df)
+
+
+@st.cache_data
+def get_reviews():
+    return evidence.load(), evidence.search_log()
 
 
 @st.cache_resource(max_entries=12, show_spinner="Simulating the hotel day...")
@@ -162,7 +167,7 @@ else:
 
 tabs = st.tabs(["🧹 Housekeeping board", "🛎️ Front desk & bus planner", "💬 Guest requests",
                 "📊 Before vs after", "📈 Arrival forecast (real data)", "🔌 Integration & event log",
-                "ℹ️ About"])
+                "🗣️ Guest evidence (real reviews)", "ℹ️ About"])
 
 with tabs[0]:
     fc = simulation.forecast_at(res_after, t) if after else {}
@@ -516,10 +521,41 @@ with tabs[5]:
             st.rerun()
 
 with tabs[6]:
+    rv, slog = get_reviews()
+    sm = evidence.summary(rv)
+    st.markdown("**Do guests really meet rooms that are not ready?**  Real Google Maps, Tripadvisor and Trip.com "
+                "reviews of Bodh Gaya hotels, searched by hand on 20 Dec 2026.")
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Hotels searched", len(slog))
+    c2.metric("Google reviews at those hotels", f"{int(slog.google_reviews.sum()):,}")
+    c3.metric("Check-in complaints found", f"{sm['search_checkin']} of {sm['search']}")
+    c4.metric("Hotels with one or more", f"{sm['hotels_with_checkin']} of {len(slog)}")
+    c1, c2 = st.columns([1, 1.3])
+    with c1:
+        bc = pd.DataFrame({"Complaint": list(sm["by_complaint"]), "Reviews": list(sm["by_complaint"].values())})
+        fig = px.bar(bc, x="Reviews", y="Complaint", orientation="h", text="Reviews",
+                     title="Check-in complaints by type", color_discrete_sequence=["#ef6f6c"])
+        fig.update_layout(height=300, margin=dict(l=10, r=10, t=40, b=10), yaxis=dict(autorange="reversed", title=""))
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+        st.dataframe(pd.DataFrame({"Complaint": list(evidence.FEATURE), "RoomReady answer": list(evidence.FEATURE.values())}),
+                     hide_index=True, width="stretch")
+    with c2:
+        pick = st.multiselect("Show complaints", evidence.COMPLAINTS, default=evidence.CHECKIN)
+        show = rv[rv.complaint.isin(pick)].sort_values("month", ascending=False)
+        st.dataframe(show.rename(columns={"hotel": "Hotel", "site": "Site", "month": "Month", "stars": "Stars",
+                                          "complaint": "Complaint", "quote": "Quote", "sample": "Found by"}),
+                     hide_index=True, width="stretch", height=380)
+    st.caption(f"Honest note: reviews were found by keyword search (check-in, group, wait, ready, lobby), so these "
+               f"are counts, not a rate. The newest {sm['newest']} Hyatt Place reviews, read unfiltered, had "
+               f"{sm['newest_checkin']} check-in complaints. Google showed at most 5 results per search without "
+               f"sign-in, so the counts are lower bounds. Data: data/review_scan.csv, data/review_search_log.csv.")
+
+with tabs[7]:
     st.markdown(f"""
 **Problem.** In Bodh Gaya's peak season, pilgrim groups check out early and new groups arrive by bus around
 midday. Housekeeping, maintenance and the front desk coordinate by phone and WhatsApp, so clean rooms sit
-unsold, faulty rooms are found late, and a bus of 20 rooms waits in the lobby.
+unsold, faulty rooms are found late, and a bus of 20 rooms waits in the lobby. Real reviews show it happens:
+{sm['search_checkin']} check-in complaints at {sm['hotels_with_checkin']} Bodh Gaya hotels (*Guest evidence* tab).
 
 **What RoomReady does.** It reads events from the hotel's existing booking system through an adapter, keeps
 one shared event log, tells housekeepers which room to clean next, predicts when each room will be ready,

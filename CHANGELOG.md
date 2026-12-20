@@ -2,6 +2,53 @@
 
 All notable changes to RoomReady. Newest first. Dates are IST.
 
+## 0.4.2 · 20 Dec 2026 · second stress pass on the laptop's setup (schema unchanged)
+
+Re-ran everything on Python 3.14 with the laptop's library versions (pandas 3.1, scikit-learn 1.10, Streamlit 1.68): all tests and 160 app interactions passed. Fixed what was left ([stress test](docs/stress-test.md), second pass). 73 tests.
+
+**Fixed**
+- ST8: the event log never closed its SQLite file (an "unclosed database" warning; on Windows the file stays locked). Added `EventLog.close()` and `with EventLog(...)`; `.gitignore` now covers the log's `-wal` and `-shm` files.
+- ST9: early check-in could be sold on the last ready rooms while a tour group promised earlier had none. Now sold only if enough rooms will be ready for everyone promised a room by then. RoomReady now waits less in every extreme setting, including 0 and 1 housekeepers.
+- ST10: the sensitivity chart's "130" label ran off the edge; the axes now fit the data.
+
+**Changed**
+- Headline numbers (10 days): group fully roomed 69 → 26 min (was 27), early check-in ₹1,600/day (was ₹1,700), rooms sellable by 14:00 33 → 41 (was 40). Wait 12.5 → 2.1 min and SLA 50 → 78% unchanged. Sensitivity re-run.
+
+## 0.4.1 · 20 Dec 2026 · stress test and fixes (schema unchanged)
+
+From the [stress test](docs/stress-test.md): 200 simulated days, 10 extreme settings, 6,000 random PMS messages, concurrent log writes and 160 app interactions. Regression tests in `tests/test_stress.py`; 69 tests in total.
+
+**Fixed**
+- ST1: the day generator could sell more Suites or Deluxe rooms than the hotel has (18 of 200 days, including day 2).
+- ST2: RoomReady upgraded early guests into rooms that later guests had booked, so some later guests got no room.
+- ST3: two early check-in promises could point at the same room; 40 of 688 promises missed by over 15 min, now 5 of 687.
+- ST4: the tagger missed a room number at the end of a sentence ("room 101.").
+- ST5: `safe_ingest` crashed on bytes or sets instead of dead-lettering them.
+- ST6: adapters accepted impossible times and rooms (26:00, 23:99, room 0, room 999999).
+- ST7: no housekeepers crashed the forecast; a hotel under 60 rooms now stops with a clear message.
+
+**Changed**
+- Headline numbers (10 days): wait 12.5 → 2.1 min (was 15.2 → 2.9), group fully roomed 69 → 27 min (was 69 → 18), SLA 50 → 78% and ₹1,700/day unchanged.
+- Sensitivity re-run: RoomReady cuts the wait in 11 of 12 scenarios; in the 12th neither process has a real wait. The script now counts ties.
+- ADR 0001, README, assumptions and docs index updated.
+
+**Added**
+- `scripts/stress_test.py` (about 30 s) and `docs/stress-test.md`.
+
+## 0.4.0 · 20 Dec 2026 · guest evidence from real reviews (schema unchanged)
+
+**Added**
+- `data/review_scan.csv` (44 reviews) and `data/review_search_log.csv` (11 hotels), from the group's *Reviews* sheet.
+- `roomready/evidence.py` and a *Guest evidence (real reviews)* tab: 17 of 38 logged reviews describe a check-in problem at 6 of 11 hotels, each type matched to the RoomReady feature that answers it.
+- `tests/test_evidence.py`: the data uses known complaint types, and `docs/review-scan.md` quotes the data's numbers.
+
+**Changed**
+- `docs/review-scan.md` rewritten for all 11 hotels; README, module guide, data dictionary, runbook (8 tabs) and assumptions updated.
+
+## 0.3.4 · 20 Dec 2026 · review scan (docs only)
+
+- Added `docs/review-scan.md`: 6 check-in reviews of Hyatt Place Bodh Gaya, 2 describe a problem at check-in, with 2 quotes for the problem slide. A second search for "room not ready" found no reviews. A search for "group" found 5: none about check-in, one solo guest says groups inconvenienced individual guests. Linked from the assumptions page and the docs index.
+
 ## 0.3.3 · 20 Dec 2026 · shorter comments (no behaviour change)
 
 - Removed banner and obvious comments; docstrings cut to one line. Kept short notes on non-obvious logic (lock, dataset quirk, idempotency, CR fixes) and usage lines in the scripts.

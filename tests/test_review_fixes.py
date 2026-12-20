@@ -2,6 +2,7 @@
 
 import sqlite3
 import threading
+from contextlib import closing
 from pathlib import Path
 
 from roomready import allocation, integration, ready_model, scenario, simulation, tagger
@@ -43,6 +44,7 @@ def test_cr2_shared_log_survives_concurrent_sessions(tmp_path):
     threads = [threading.Thread(target=worker, args=(i,)) for i in range(8)]
     [t.start() for t in threads]
     [t.join() for t in threads]
+    log.close()
     assert not errors
 
 
@@ -57,8 +59,9 @@ def test_cr5_old_log_is_kept_not_dropped(tmp_path):
     con.execute("INSERT INTO events (minute, type) VALUES (400, 'CHECKED_OUT')")
     con.commit()
     con.close()
-    integration.EventLog(path, "s")
-    tables = [r[0] for r in sqlite3.connect(path).execute("SELECT name FROM sqlite_master WHERE type='table'")]
+    integration.EventLog(path, "s").close()
+    with closing(sqlite3.connect(path)) as con:
+        tables = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")]
     assert any(t.startswith("events_old_") for t in tables) and "events" in tables
 
 

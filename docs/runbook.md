@@ -24,7 +24,7 @@ Check that it works with `.venv\Scripts\python -m pytest -q` (Mac: `.venv/bin/py
 
 1. [ ] Run the app once on the presenting laptop **with internet**, so packages are installed.
 2. [ ] Turn Wi-Fi off and run it again. It must still start.
-3. [ ] Click through all 7 tabs once. The first open of *Before vs after* and *Arrival forecast* takes about 5 s while models train; after that it's instant.
+3. [ ] Click through all 8 tabs once. The first open of *Before vs after* and *Arrival forecast* takes about 5 s while models train; after that it's instant.
 4. [ ] In *Integration & event log*, press **Reset this day's log**, so earlier test messages don't appear on the board.
 5. [ ] Set the sidebar to day **7**, PMS **OPERA**, process **Today (manual)**, then press **Start**.
 6. [ ] Follow the demo script in the [README](../README.md#3-minute-demo-script).

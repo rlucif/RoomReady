@@ -26,11 +26,13 @@ The table gives each simulated input, why the value is reasonable, and how the p
 | Early check-in fee | ₹500, 60% of offered guests accept | Hyatt Place Bodh Gaya charges 50% of the room rate for arrivals between 09:00 and 14:00 [1], so ₹500 is conservative | Rate card and offer log | No |
 | Service targets (SLA) | High 20 min, Medium 45, Low 120 | A policy choice, not a measurement | Agreed with the hotel | No |
 
+**Guest evidence:** a hand scan of hotel reviews: 17 of 38 logged reviews at 11 Bodh Gaya hotels describe a check-in problem (5 of them a room not ready). Keyword search gives counts, not a rate. See [review-scan.md](review-scan.md).
+
 **Context, not a simulation input:** Bodh Gaya had about 0.27 million foreign tourist visits in 2018 [5].
 
 ## What the sensitivity test says
 
-RoomReady lowers the average wait in all 12 scenarios. The gain is largest on crunch days (fewer staff, slower cleaning, early buses) and small when there is no crunch. In the least favourable case (manual process twice as good, an extra housekeeper, faster cleaning, later buses) the wait goes from 3.0 to 1.4 min. So the value is concentrated in the peak pilgrim season, which is the problem we target. Full table: `sensitivity.md`; chart: `diagrams/sensitivity.png`.
+RoomReady lowers the average wait in 11 of 12 scenarios. The gain is largest on crunch days (fewer staff, slower cleaning, early buses) and small when there is no crunch. In the least favourable case (manual process twice as good, an extra housekeeper, faster cleaning, later buses) nobody waits in either process (0.0 min); RoomReady still keeps more requests within SLA (66% to 78%). So the value is concentrated in the peak pilgrim season, which is the problem we target. Full table: `sensitivity.md`; chart: `diagrams/sensitivity.png`.
 
 ## How the pilot replaces these numbers
 

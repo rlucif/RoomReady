@@ -77,7 +77,7 @@ def test_project_runs_from_a_path_with_spaces_and_ampersand(tmp_path):
     shutil.copy(ROOT / "data" / "hotel_bookings.csv.gz", dest / "data")
     code = ("from pathlib import Path; from roomready import forecast, integration, scenario; "
             "assert forecast.DATA.exists(); "
-            "log = integration.EventLog(Path('data') / 'event_log.sqlite', 'test'); "
+            "integration.EventLog(Path('data') / 'event_log.sqlite', 'test').close(); "
             "assert len(scenario.generate_day(1).arrivals) > 0; print('ok')")
     out = subprocess.run([sys.executable, "-c", code], cwd=dest, capture_output=True, text=True, timeout=120)
     assert out.returncode == 0 and "ok" in out.stdout, out.stderr

@@ -123,9 +123,21 @@ def _clip(x, lo, hi):
     return max(lo, min(hi, x))
 
 
+def _bookable(want: str, booked: dict[str, int], supply: dict[str, int]) -> str:
+    # best type at or below `want` that today's free rooms can still honour (no overbooking)
+    for rank in range(C.TYPE_RANK[want], 0, -1):
+        if all(sum(booked[t] for t in C.ROOM_TYPES[lv:]) < sum(supply[t] for t in C.ROOM_TYPES[lv:])
+               for lv in range(1, rank + 1)):
+            return C.ROOM_TYPES[rank]
+    return C.ROOM_TYPES[0]
+
+
 def generate_day(seed: int = 7) -> Scenario:
     rng = random.Random(seed)
     rooms = build_rooms()
+    if len(rooms) < 60:
+        raise ValueError(f"The simulated day needs at least 60 rooms; config.py gives {len(rooms)}. "
+                         "Edit scenario.generate_day for a smaller hotel.")
     by_number = {r.number: r for r in rooms}
     numbers = [r.number for r in rooms]
     rng.shuffle(numbers)
@@ -167,10 +179,15 @@ def generate_day(seed: int = 7) -> Scenario:
         Group("Thai pilgrims (Bangkok)", "Thailand", 10 * 60 + 30, 20, "Siam Buddhist Travel"),
         Group("Sri Lankan pilgrims (Kandy)", "Sri Lanka", 12 * 60 + 30, 14, "Lanka Dhamma Yatra"),
     ]
+    supply = {t: 0 for t in C.ROOM_TYPES}
+    for n in vacant_ready + departure_rooms:
+        supply[by_number[n].room_type] += 1
+    booked = {t: 0 for t in C.ROOM_TYPES}
     arrivals = []
     for g in groups:
         for i in range(g.rooms):
             rt = "Deluxe" if i < (3 if g.rooms > 15 else 2) else "Standard"
+            booked[rt] += 1
             arrivals.append(Arrival(f"{g.country[:2].upper()}{i + 1:02d}", f"{g.name} room {i + 1}",
                                     g.eta, rt, g.name, 2))
     # 16 FIT guests, 6 arrive early
@@ -179,7 +196,8 @@ def generate_day(seed: int = 7) -> Scenario:
             eta = rng.randint(9 * 60, 13 * 60 + 15)
         else:
             eta = rng.randint(14 * 60, 19 * 60)
-        rt = rng.choices(C.ROOM_TYPES, weights=[0.55, 0.38, 0.07])[0]
+        rt = _bookable(rng.choices(C.ROOM_TYPES, weights=[0.55, 0.38, 0.07])[0], booked, supply)
+        booked[rt] += 1
         arrivals.append(Arrival(f"FIT{i + 1:02d}", FIT_NAMES[i], eta, rt, None, rng.choice([1, 2, 2, 3])))
     arrivals.sort(key=lambda a: (a.eta, a.arrival_id))
 
