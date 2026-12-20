@@ -1,0 +1,11 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true   # no e-mail prompt on first run; the run scripts open the browser
+port = 8501
+address = "localhost"   # only this computer can open the app
+
+[theme]
+base = "light"
+primaryColor = "#2e7d4f"

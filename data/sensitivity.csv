@@ -1,0 +1,13 @@
+scenario,group,change,avg_wait_min_before,avg_wait_min_after,group_full_min_before,group_full_min_after,pct_roomed_within_10_before,pct_roomed_within_10_after,pct_requests_in_sla_before,pct_requests_in_sla_after,early_checkin_revenue_before,early_checkin_revenue_after
+Base case,Base,Values in config.py,15.16,2.92,68.75,17.75,73.40,93.40,50.00,77.50,0.00,1700.00
+Manual process a bit better,Manual process,"Hand-offs 25% faster, 8% of requests lost, floor check every 45 min",9.60,2.92,53.70,17.75,79.80,93.40,56.43,77.50,0.00,1700.00
+Manual process twice as good,Manual process,"Hand-offs twice as fast, 6% lost, floor check every 30 min",5.90,2.92,33.65,17.75,90.80,93.40,63.57,77.50,0.00,1700.00
+Manual process very good,Manual process,"Hand-offs 4x faster, 3% lost, floor check every 20 min",5.16,2.92,31.60,17.75,88.00,93.40,72.50,77.50,0.00,1700.00
+Manual process worse,Manual process,"Hand-offs 50% slower, 18% lost, floor check every 90 min",26.50,2.92,97.05,17.75,60.80,93.40,41.79,77.50,0.00,1700.00
+4 housekeepers,Staffing,One housekeeper fewer,38.37,18.02,124.70,71.50,52.80,69.20,46.43,76.43,0.00,1700.00
+6 housekeepers,Staffing,One housekeeper more,6.27,1.39,39.55,0.75,89.40,99.60,47.86,77.86,0.00,1700.00
+Cleaning 20% slower,Cleaning time,Every room takes 20% longer,27.04,11.73,102.70,54.85,59.40,80.20,50.36,77.14,0.00,1700.00
+Cleaning 15% faster,Cleaning time,Every room takes 15% less,7.77,1.48,42.35,2.05,85.40,99.20,50.36,78.21,0.00,1700.00
+Buses 30 min earlier,Bus timing,Both tour buses arrive 30 min earlier,23.27,6.72,92.80,40.50,59.80,83.40,50.00,77.86,0.00,1700.00
+Buses 30 min later,Bus timing,Both tour buses arrive 30 min later,8.27,1.44,42.90,1.15,83.40,99.40,50.00,76.79,0.00,1700.00
+Least favourable to RoomReady,Combined,Manual process twice as good + 6 housekeepers + cleaning 15% faster + buses 30 min later,3.02,1.36,0.15,0.00,99.20,99.60,65.71,77.86,0.00,1700.00
